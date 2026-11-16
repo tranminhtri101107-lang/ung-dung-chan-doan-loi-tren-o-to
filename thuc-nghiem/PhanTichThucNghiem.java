@@ -253,6 +253,9 @@ public class PhanTichThucNghiem {
     static final Color CAM = new Color(237, 158, 51);
     static final Color LUOI = new Color(225, 225, 225);
     static final int K = 2;   // hệ số phóng: vẽ ở độ phân giải gấp đôi cho nét in rõ
+    // In đen trắng: hai loại cột khác nhau bằng hoa văn (đặc / sọc chéo), hai đường mốc khác nhau bằng kiểu nét
+    static final BasicStroke NET_CHAM = new BasicStroke(1.8f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 10, new float[] { 1, 4 }, 0);
+    static final BasicStroke NET_GACH_DAI = new BasicStroke(1.8f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10, new float[] { 12, 5 }, 0);
 
     /** Khung chung: nền trắng, trục, lưới ngang 0-100 %, tiêu đề. Trả về vùng vẽ {x, y, w, h}. */
     static Graphics2D taoHinh(BufferedImage img, String tieuDe) {
@@ -306,8 +309,14 @@ public class PhanTichThucNghiem {
         for (int i = 0; i < kb.size(); i++) {
             KichBan k = kb.get(i);
             double cx = x0 + nhom * (i + 0.5);
-            veCot(g, cx - bw, bw, k.top1(), k.ci1(), XANH, Y);
-            veCot(g, cx, bw, k.top3(), k.ci3(), CAM, Y);
+            veCot(g, cx - bw, bw, k.top1(), k.ci1(), XANH, false, Y);
+            veCot(g, cx, bw, k.top3(), k.ci3(), CAM, true, Y);
+            // Ghi số phần trăm hạng 1 trên đầu cột, đọc được cả khi in mờ
+            g.setColor(Color.BLACK);
+            g.setFont(new Font("Segoe UI", Font.BOLD, 11));
+            double yChu = Math.min(Y.applyAsDouble(k.top1()), Y.applyAsDouble(k.ci1()[1])) - 9;  // cao hơn hình thoi mốc
+            chuGiua(g, vi(f(k.top1() == 1 || k.top1() == 0 ? "%.0f" : "%.1f", 100 * k.top1())), cx - bw / 2, yChu);
+            g.setFont(new Font("Segoe UI", Font.PLAIN, 12));
             // Mốc: đoán ngẫu nhiên hạng 1 trong ứng viên của mã lỗi (hình thoi)
             veHinhThoi(g, cx - bw / 2, Y.applyAsDouble(k.ngauNhienUv()));
             g.setColor(Color.BLACK);
@@ -315,19 +324,19 @@ public class PhanTichThucNghiem {
         }
         chuGiua(g, "Kịch bản", x0 + w / 2.0, y0 + h + 36);
         // Đường mốc đoán ngẫu nhiên trong 17 nguyên nhân
-        BasicStroke gach = new BasicStroke(1.4f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10, new float[] { 6, 4 }, 0);
-        g.setStroke(gach);
-        g.setColor(XANH);
+        g.setStroke(NET_CHAM);
+        g.setColor(XANH.darker());
         g.drawLine(x0, (int) Y.applyAsDouble(nn1), x0 + w, (int) Y.applyAsDouble(nn1));
-        g.setColor(CAM);
+        g.setStroke(NET_GACH_DAI);
+        g.setColor(CAM.darker());
         g.drawLine(x0, (int) Y.applyAsDouble(nn3), x0 + w, (int) Y.applyAsDouble(nn3));
         g.setStroke(new BasicStroke(1));
         // Chú thích hai cột dưới hình
         int ly = y0 + h + 58;
-        oChuThich(g, x0, ly, XANH, "Hạng 1", false);
-        oChuThich(g, x0 + 420, ly, CAM, "Trong 3 hạng đầu", false);
-        oChuThich(g, x0, ly + 20, XANH, vi(f("Đoán ngẫu nhiên hạng 1 trong 17 nguyên nhân (%.1f %%)", 100 * nn1)), true);
-        oChuThich(g, x0 + 420, ly + 20, CAM, vi(f("Đoán ngẫu nhiên top-3 trong 17 nguyên nhân (%.1f %%)", 100 * nn3)), true);
+        oChuThich(g, x0, ly, XANH, "Hạng 1 (cột đặc, số trên đầu cột)", false, null);
+        oChuThich(g, x0 + 420, ly, CAM, "Trong 3 hạng đầu (cột sọc chéo)", true, null);
+        oChuThich(g, x0, ly + 20, XANH.darker(), vi(f("Đoán ngẫu nhiên hạng 1 trong 17 nguyên nhân (%.1f %%)", 100 * nn1)), false, NET_CHAM);
+        oChuThich(g, x0 + 420, ly + 20, CAM.darker(), vi(f("Đoán ngẫu nhiên top-3 trong 17 nguyên nhân (%.1f %%)", 100 * nn3)), false, NET_GACH_DAI);
         veHinhThoi(g, x0 + 9, ly + 40 - 4);
         g.setColor(Color.BLACK);
         g.drawString("Đoán ngẫu nhiên hạng 1 trong ứng viên của mã lỗi", x0 + 26, ly + 40);
@@ -336,16 +345,39 @@ public class PhanTichThucNghiem {
     }
 
     static void veCot(Graphics2D g, double xTrai, double bw, double v, double[] ci,
-            Color mau, java.util.function.DoubleUnaryOperator Y) {
+            Color mau, boolean soc, java.util.function.DoubleUnaryOperator Y) {
         double yv = Y.applyAsDouble(v), y0 = Y.applyAsDouble(0);
-        g.setColor(mau);
-        g.fill(new java.awt.geom.Rectangle2D.Double(xTrai, yv, bw, y0 - yv));
+        var cot = new java.awt.geom.Rectangle2D.Double(xTrai, yv, bw, y0 - yv);
+        if (soc) {
+            veSoc(g, cot, mau);
+        } else {
+            g.setColor(mau);
+            g.fill(cot);
+        }
+        g.setColor(Color.BLACK);
+        g.draw(cot);
         // Thanh sai số: khoảng tin cậy Wilson
         double cx = xTrai + bw / 2, lo = Y.applyAsDouble(ci[0]), hi = Y.applyAsDouble(ci[1]);
         g.setColor(Color.BLACK);
         g.draw(new java.awt.geom.Line2D.Double(cx, lo, cx, hi));
         g.draw(new java.awt.geom.Line2D.Double(cx - 4, lo, cx + 4, lo));
         g.draw(new java.awt.geom.Line2D.Double(cx - 4, hi, cx + 4, hi));
+    }
+
+    /** Tô hình chữ nhật bằng nền trắng và sọc chéo màu mau (phân biệt được khi in đen trắng). */
+    static void veSoc(Graphics2D g, java.awt.geom.Rectangle2D r, Color mau) {
+        g.setColor(Color.WHITE);
+        g.fill(r);
+        var cuCat = g.getClip();
+        var cuNet = g.getStroke();
+        g.clip(r);
+        g.setColor(mau.darker());
+        g.setStroke(new BasicStroke(1.6f));
+        for (double x = r.getX() - r.getHeight(); x < r.getMaxX(); x += 6) {
+            g.draw(new java.awt.geom.Line2D.Double(x, r.getMaxY(), x + r.getHeight(), r.getY()));
+        }
+        g.setClip(cuCat);
+        g.setStroke(cuNet);
     }
 
     static void veHinhThoi(Graphics2D g, double cx, double cy) {
@@ -361,14 +393,23 @@ public class PhanTichThucNghiem {
         g.draw(p);
     }
 
-    static void oChuThich(Graphics2D g, int x, int y, Color mau, String chu, boolean laDuong) {
-        g.setColor(mau);
-        if (laDuong) {
-            g.setStroke(new BasicStroke(1.4f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10, new float[] { 6, 4 }, 0));
-            g.drawLine(x, y - 4, x + 18, y - 4);
+    /** Ô chú thích: net khác null thì vẽ một đoạn đường với kiểu nét đó; ngược lại vẽ ô màu (soc: ô sọc chéo). */
+    static void oChuThich(Graphics2D g, int x, int y, Color mau, String chu, boolean soc, BasicStroke net) {
+        if (net != null) {
+            g.setColor(mau);
+            g.setStroke(net);
+            g.drawLine(x, y - 4, x + 22, y - 4);
             g.setStroke(new BasicStroke(1));
         } else {
-            g.fillRect(x, y - 10, 18, 10);
+            var o = new java.awt.geom.Rectangle2D.Double(x, y - 11, 18, 12);
+            if (soc) {
+                veSoc(g, o, mau);
+            } else {
+                g.setColor(mau);
+                g.fill(o);
+            }
+            g.setColor(Color.BLACK);
+            g.draw(o);
         }
         g.setColor(Color.BLACK);
         g.drawString(chu, x + 26, y);
@@ -419,20 +460,33 @@ public class PhanTichThucNghiem {
         chuDoc(g, "Số lần đo", 18, y0 + h / 2.0);
         // Đường trung vị (đen) và P95 (đỏ)
         double tv = trungVi(lat), p95 = phanVi(lat, 95);
-        BasicStroke gach = new BasicStroke(1.6f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10, new float[] { 6, 4 }, 0);
-        g.setStroke(gach);
+        // Trung vị: nét liền đen; P95: nét gạch dài đỏ sẫm (in đen trắng vẫn phân biệt được bằng kiểu nét)
+        BasicStroke lien = new BasicStroke(2f);
+        Color doSam = new Color(170, 20, 20);
+        g.setStroke(lien);
         g.setColor(Color.BLACK);
         g.draw(new java.awt.geom.Line2D.Double(X.applyAsDouble(tv), y0, X.applyAsDouble(tv), y0 + h));
-        g.setColor(Color.RED);
+        g.setStroke(NET_GACH_DAI);
+        g.setColor(doSam);
         g.draw(new java.awt.geom.Line2D.Double(X.applyAsDouble(p95), y0, X.applyAsDouble(p95), y0 + h));
+        // Ghi tên ngay cạnh đường
+        g.setStroke(new BasicStroke(1));
+        g.setFont(new Font("Segoe UI", Font.BOLD, 11));
+        g.setColor(Color.BLACK);
+        g.drawString("Trung vị", (float) X.applyAsDouble(tv) + 4, y0 + 14);
+        g.setColor(doSam);
+        g.drawString("P95", (float) X.applyAsDouble(p95) + 4, y0 + 14);
+        g.setFont(new Font("Segoe UI", Font.PLAIN, 12));
         // Chú thích góc trên phải
         int lx = x0 + w - 170, ly = y0 + 22;
         g.setColor(Color.WHITE);
         g.fillRect(lx - 8, ly - 16, 170, 44);
+        g.setStroke(lien);
         g.setColor(Color.BLACK);
-        g.drawLine(lx, ly - 4, lx + 18, ly - 4);
-        g.setColor(Color.RED);
-        g.drawLine(lx, ly + 16, lx + 18, ly + 16);
+        g.drawLine(lx, ly - 4, lx + 22, ly - 4);
+        g.setStroke(NET_GACH_DAI);
+        g.setColor(doSam);
+        g.drawLine(lx, ly + 16, lx + 22, ly + 16);
         g.setStroke(new BasicStroke(1));
         g.setColor(Color.BLACK);
         g.drawString(vi(f("Trung vị %.2f ms", tv)), lx + 26, ly);

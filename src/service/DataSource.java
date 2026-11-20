@@ -37,6 +37,14 @@ public interface DataSource {
         throw new IOException("Nguồn dữ liệu này không hỗ trợ tiêm lỗi");
     }
 
+    /**
+     * Bàn đạp ga của xe mô phỏng: pct = 0..100 giữ bướm ga cố định, null = trở lại tự dao động theo kịch bản.
+     * Chỉ nguồn Gateway hỗ trợ. Có thể chờ vài giây nên phải gọi trên luồng nền.
+     */
+    default void setThrottle(Integer pct) throws IOException {
+        throw new IOException("Nguồn dữ liệu này không hỗ trợ điều khiển bướm ga");
+    }
+
     /** Tên nguồn để hiển thị trên giao diện. */
     String name();
 

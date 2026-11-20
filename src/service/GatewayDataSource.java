@@ -133,6 +133,15 @@ public class GatewayDataSource implements DataSource {
     }
 
     @Override
+    public synchronized void setThrottle(Integer pct) throws IOException {
+        String value = pct == null ? "AUTO" : String.valueOf(pct);
+        String reply = request("THROTTLE " + value);
+        if (!reply.equals("RSP THROTTLE OK " + value)) {
+            throw new IOException(describeError(reply));
+        }
+    }
+
+    @Override
     public synchronized List<Dtc> readDtcs() throws IOException {
         String reply = request("REQ 03");
         if (!reply.startsWith("RSP 03")) {

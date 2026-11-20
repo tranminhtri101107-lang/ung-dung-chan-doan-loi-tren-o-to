@@ -232,6 +232,52 @@ public class PhanTichThucNghiem {
         veDoChinhXac(kb, ngauNhien1, ngauNhien3, hinhDir.resolve("m-do-chinh-xac.png").toFile());
         veDoTre(req03, hinhDir.resolve("m-do-tre.png").toFile());
         System.out.print(txt);
+
+        Path csvDk = args.length > 3 ? Path.of(args[3]) : null;
+        if (csvDk != null && Files.exists(csvDk)) {
+            System.out.print(phanTichDieuKien(csvDk, outDir));
+        }
+    }
+
+    /**
+     * Thực nghiệm theo điều kiện vận hành: với mỗi lỗi và mỗi mức bàn đạp ga, tỉ lệ ECU ghi được mã lỗi,
+     * thời gian phát hiện trung bình và tỉ lệ nguyên nhân đúng đứng hạng 1. Ghi tom_tat_dieu_kien.csv.
+     */
+    static String phanTichDieuKien(Path csv, Path outDir) throws Exception {
+        List<String> dong = Files.readAllLines(csv, StandardCharsets.UTF_8);
+        List<String> tieuDe = tachDong(dong.get(0).replace("﻿", ""));
+        Map<String, Integer> cot = new HashMap<>();
+        for (int i = 0; i < tieuDe.size(); i++) {
+            cot.put(tieuDe.get(i), i);
+        }
+        // khóa "id|mức ga" -> các dòng; TreeMap để in theo thứ tự lỗi rồi mức ga
+        Map<String, List<List<String>>> nhom = new TreeMap<>();
+        for (String d : dong.subList(1, dong.size())) {
+            if (d.isBlank()) {
+                continue;
+            }
+            List<String> f = tachDong(d);
+            String khoa = f.get(cot.get("scenario_id")) + "|" + String.format("%03d", Integer.parseInt(f.get(cot.get("throttle_set"))));
+            nhom.computeIfAbsent(khoa, k -> new ArrayList<>()).add(f);
+        }
+        StringBuilder sb = new StringBuilder("id,ten,muc_ga,n,phat_hien,tg_phat_hien_s,top1\n");
+        StringBuilder txt = new StringBuilder("Theo điều kiện vận hành (lỗi | mức ga | phát hiện | thời gian TB | hạng 1 đúng):\n");
+        for (var e : nhom.entrySet()) {
+            List<List<String>> s = e.getValue();
+            int n = s.size();
+            int phatHien = (int) s.stream().filter(f -> f.get(cot.get("detected")).equals("1")).count();
+            int dung = (int) s.stream().filter(f -> f.get(cot.get("top1_ok")).equals("1")).count();
+            double tg = s.stream().filter(f -> !f.get(cot.get("detect_ms")).isEmpty())
+                    .mapToDouble(f -> Double.parseDouble(f.get(cot.get("detect_ms"))) / 1000).average().orElse(Double.NaN);
+            String ten = s.get(0).get(cot.get("scenario"));
+            String ga = s.get(0).get(cot.get("throttle_set"));
+            sb.append(String.join(",", s.get(0).get(cot.get("scenario_id")), ten, ga, String.valueOf(n), so((double) phatHien / n),
+                    Double.isNaN(tg) ? "" : so(tg), so((double) dung / n))).append('\n');
+            txt.append(f("  %s | %s %% | %d/%d | %s | %d/%d%n", ten, ga, phatHien, n,
+                    Double.isNaN(tg) ? "-" : f("%.1f s", tg), dung, n));
+        }
+        Files.writeString(outDir.resolve("tom_tat_dieu_kien.csv"), sb, StandardCharsets.UTF_8);
+        return txt.toString();
     }
 
     static String so(double v) {

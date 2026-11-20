@@ -4,7 +4,10 @@ import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import java.util.Map;
 
+import javax.swing.JButton;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JSlider;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
@@ -78,10 +81,49 @@ public class LiveDataPanel extends JPanel {
         bottom.add(pidCard, BorderLayout.EAST);
         bottom.setPreferredSize(new java.awt.Dimension(0, 352));
 
+        add(pedalBar(), BorderLayout.NORTH);
         add(gauges, BorderLayout.CENTER);
         add(bottom, BorderLayout.SOUTH);
 
         controller.addLiveListener(this::update);
+    }
+
+    /**
+     * Thanh "Bàn đạp ga": người dùng giữ ga ở một mức để thử xe ở điều kiện vận hành khác nhau
+     * (cầm chừng hay chạy có tải). Vòng tua, tốc độ, nhiệt độ... do ECU mô phỏng tự tính theo bướm ga.
+     */
+    private JPanel pedalBar() {
+        JSlider slider = new JSlider(0, 100, 8);
+        slider.setOpaque(false);
+        slider.setMajorTickSpacing(10);
+        slider.setPaintTicks(true);
+        slider.setPaintLabels(true);
+        slider.setFont(Theme.SMALL);
+        JLabel state = Ui.status("Tự động (bướm ga dao động theo kịch bản)");
+        JButton auto = Ui.secondary("Tự động", Icons.Kind.PLAY);
+
+        // Chỉ gửi lệnh khi người dùng thả chuột, tránh gửi hàng chục lệnh trong lúc kéo
+        slider.addChangeListener(e -> {
+            int v = slider.getValue();
+            if (slider.getValueIsAdjusting()) {
+                Ui.info(state, "Thả chuột để đặt bướm ga " + v + " %");
+                return;
+            }
+            controller.setThrottle(v, p -> Ui.info(state, "Đang giữ ga " + p + " %  ·  "
+                    + (p <= 10 ? "cầm chừng, xe đứng yên" : "xe đang chạy có tải")));
+        });
+        auto.addActionListener(e -> controller.setThrottle(null,
+                p -> Ui.info(state, "Tự động (bướm ga dao động theo kịch bản)")));
+
+        JPanel right = Ui.row(10, state, auto);
+        JPanel body = new JPanel(new BorderLayout(14, 0));
+        body.setOpaque(false);
+        body.add(Ui.caps("BÀN ĐẠP GA (%)"), BorderLayout.WEST);
+        body.add(slider, BorderLayout.CENTER);
+        body.add(right, BorderLayout.EAST);
+        Card card = new Card(new BorderLayout());
+        card.add(body);
+        return card;
     }
 
     private void update(LiveData d) {

@@ -203,6 +203,17 @@ public class DiagnosticController {
                 t -> fireError("Không chọn được kịch bản: " + Async.message(t)));
     }
 
+    /**
+     * Bàn đạp ga của xe mô phỏng: pct = 0..100 giữ bướm ga, null = tự động. Dùng để thử lỗi ở các điều kiện
+     * vận hành khác nhau (cầm chừng, chạy có tải); ECU tự ghi DTC khi điều kiện giám sát thỏa mãn.
+     */
+    public void setThrottle(Integer pct, Consumer<Integer> onDone) {
+        Async.runSerial(() -> {
+            source.setThrottle(pct);
+            return pct;
+        }, onDone::accept, t -> fireError("Không đặt được bướm ga: " + Async.message(t)));
+    }
+
     private record AnalysisOutcome(Outcome base, List<Diagnosis> diagnoses) {
     }
 

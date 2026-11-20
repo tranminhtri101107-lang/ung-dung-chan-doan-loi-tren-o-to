@@ -46,6 +46,8 @@ Mỗi lần đọc chỉ trả tối đa 2 DTC (quyết định 06/10/2026, khô
 
 Tiêm lỗi (kịch bản 0 đến 8, xem `docs/giao-thuc/KICH-BAN.md`): `cansend vcan0 6F0#0201xx` (xx = số kịch bản dạng hex, ví dụ `6F0#020103` là kịch bản 3); ECU trả xác nhận ở `6F8`. Qua Gateway thì gõ `INJECT 3` ở cổng 5000.
 
+Bàn đạp ga: `cansend vcan0 6F0#02023C` giữ ga 60 % (0x3C), `6F0#0202FF` trả về tự động; qua Gateway là `THROTTLE 60` / `THROTTLE AUTO`. Kịch bản 5, 7, 8 không có DTC ngay: bộ giám sát ghi P0217, P0500, P0562 khi điều kiện vận hành đủ lâu. Ví dụ `INJECT 7`, `THROTTLE 8`, đợi 5 s, `REQ 03` vẫn trả `RSP 03`; `THROTTLE 60`, đợi 5 s, `REQ 03` trả `RSP 03 P0500`.
+
 Chạy ECU với DTC khác: `./ecu_engine vcan0 P0217 P0118`.
 
 Bước 1 đã kiểm thử đạt (05/10/2026) với bản có ISO-TP; bản không ISO-TP kiểm thử lại ngày 06/10/2026 (xem CLAUDE.md). Bản ISO-TP cũ lưu ở `archive-isotp/` (không biên dịch).

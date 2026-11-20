@@ -7,6 +7,7 @@
 //   - Khi có client TCP, hỏi ECU định kỳ từng PID (Mode 01) và đẩy kết quả: LIVE <pid> <byte_thô> <us>
 //   - Nhận "REQ 03" / "REQ 04" từ client, hỏi ECU rồi trả "RSP 03 ..." / "RSP 04 OK"
 //   - Nhận "INJECT k" từ client, gửi khung tiêm lỗi cho ECU rồi trả "RSP INJECT OK k" (kịch bản thực nghiệm)
+//   - Nhận "THROTTLE t" (0..100) hoặc "THROTTLE AUTO", gửi khung đặt bướm ga rồi trả "RSP THROTTLE OK t|AUTO"
 // Giao thức đầy đủ: docs/giao-thuc/protocol.md.
 //
 // Thiết kế: một luồng, vòng lặp select() chờ đồng thời socket CAN, socket lắng nghe và client TCP.
@@ -39,8 +40,9 @@ namespace {
 
 constexpr canid_t ID_REQ_FUNCTIONAL = 0x7DF;  // gửi yêu cầu quảng bá
 constexpr canid_t ID_RESP = 0x7E8;            // ECU trả lời
-constexpr canid_t ID_CONTROL = 0x6F0;         // gửi lệnh tiêm lỗi cho ECU: [02 01 k]
-constexpr canid_t ID_CONTROL_ACK = 0x6F8;     // ECU xác nhận: [03 01 k trạng_thái], 0 = đã áp dụng
+constexpr canid_t ID_CONTROL = 0x6F0;         // lệnh điều khiển ECU: [02 01 k] tiêm lỗi, [02 02 t] đặt bướm ga
+constexpr canid_t ID_CONTROL_ACK = 0x6F8;     // ECU xác nhận: [03 loại giá_trị trạng_thái], 0 = đã áp dụng
+constexpr uint8_t THROTTLE_AUTO = 0xFF;       // giá trị t nghĩa là "bướm ga tự động"
 
 constexpr int POLL_SPACING_MS = 50;   // khoảng cách giữa hai yêu cầu PID
 constexpr int PID_TIMEOUT_MS = 300;   // quá hạn thì bỏ qua PID đó
@@ -136,11 +138,11 @@ void send_can(int can, canid_t id, const std::vector<uint8_t>& bytes) {
 }
 
 // ---------- Trạng thái ----------
-enum class Op { None, Pid, ReadDtc, ClearDtc, Inject };
+enum class Op { None, Pid, ReadDtc, ClearDtc, Inject, Throttle };
 
 struct Pending {  // yêu cầu CAN đang chờ ECU trả lời
     Op op = Op::None;
-    uint8_t pid = 0;       // PID đang hỏi, hoặc số kịch bản khi Op::Inject
+    uint8_t pid = 0;       // PID đang hỏi, số kịch bản khi Op::Inject, giá trị bướm ga khi Op::Throttle
     Clock::time_point deadline;
 };
 
@@ -193,12 +195,14 @@ struct Gateway {
             case Op::ReadDtc: f = {0x01, 0x03}; timeout_ms = DTC_TIMEOUT_MS; break;
             case Op::ClearDtc: f = {0x01, 0x04}; timeout_ms = DTC_TIMEOUT_MS; break;
             case Op::Inject: f = {0x02, 0x01, pid}; timeout_ms = INJECT_TIMEOUT_MS; break;
+            case Op::Throttle: f = {0x02, 0x02, pid}; timeout_ms = INJECT_TIMEOUT_MS; break;
             default: return;
         }
         pending.op = op;
         pending.pid = pid;
         pending.deadline = Clock::now() + std::chrono::milliseconds(timeout_ms);
-        send_can(can, op == Op::Inject ? ID_CONTROL : ID_REQ_FUNCTIONAL, f);
+        bool control = op == Op::Inject || op == Op::Throttle;
+        send_can(can, control ? ID_CONTROL : ID_REQ_FUNCTIONAL, f);
     }
 
     // Xử lý thông điệp hoàn chỉnh từ ECU (đã ghép xong nếu nhiều khung)
@@ -235,10 +239,16 @@ struct Gateway {
 
     // Một khung CAN từ ECU. Chỉ nhận khung đơn (PCI 0x0L, L = số byte dữ liệu); phản hồi luôn đủ trong một khung
     void on_can(const struct can_frame& fr) {
-        if ((fr.can_id & CAN_SFF_MASK) == ID_CONTROL_ACK) {  // ECU xác nhận kịch bản: [03 01 k trạng_thái]
-            if (pending.op != Op::Inject || fr.data[0] != 3 || fr.data[1] != 0x01 || fr.data[2] != pending.pid) return;
-            pending.op = Op::None;
-            send_line(fr.data[3] == 0 ? "RSP INJECT OK " + std::to_string(fr.data[2]) : "ERR BAD_SCENARIO");
+        if ((fr.can_id & CAN_SFF_MASK) == ID_CONTROL_ACK) {  // ECU xác nhận: [03 loại giá_trị trạng_thái]
+            if (fr.data[0] != 3 || fr.data[2] != pending.pid) return;
+            if (pending.op == Op::Inject && fr.data[1] == 0x01) {
+                pending.op = Op::None;
+                send_line(fr.data[3] == 0 ? "RSP INJECT OK " + std::to_string(fr.data[2]) : "ERR BAD_SCENARIO");
+            } else if (pending.op == Op::Throttle && fr.data[1] == 0x02) {
+                pending.op = Op::None;
+                std::string v = fr.data[2] == THROTTLE_AUTO ? "AUTO" : std::to_string(fr.data[2]);
+                send_line(fr.data[3] == 0 ? "RSP THROTTLE OK " + v : "ERR BAD_THROTTLE");
+            }
             return;
         }
         if ((fr.can_id & CAN_SFF_MASK) != ID_RESP || pending.op == Op::None) return;
@@ -270,6 +280,20 @@ struct Gateway {
                 return;
             }
             user_queue.push_back("INJECT " + std::to_string(k));
+        } else if (line.compare(0, 9, "THROTTLE ") == 0) {
+            std::string arg = line.substr(9);
+            int t = -1;
+            if (arg == "AUTO") t = THROTTLE_AUTO;
+            else try { t = std::stoi(arg); } catch (...) { t = -1; }
+            if (t < 0 || (t > 100 && t != THROTTLE_AUTO)) {
+                send_line("ERR BAD_COMMAND");
+                return;
+            }
+            if (user_queue.size() >= MAX_QUEUE) {
+                send_line("ERR BUSY");
+                return;
+            }
+            user_queue.push_back("THROTTLE " + std::to_string(t));
         } else if (line == "PING") {
             send_line("PONG");
         } else {
@@ -317,6 +341,7 @@ struct Gateway {
             if (pending.op == Op::ReadDtc) send_line("ERR TIMEOUT 03");
             else if (pending.op == Op::ClearDtc) send_line("ERR TIMEOUT 04");
             else if (pending.op == Op::Inject) send_line("ERR TIMEOUT INJECT");
+            else if (pending.op == Op::Throttle) send_line("ERR TIMEOUT THROTTLE");
             else std::printf("-- PID %02X không phản hồi\n", pending.pid);
             pending.op = Op::None;
         }
@@ -325,6 +350,7 @@ struct Gateway {
             std::string cmd = user_queue.front();
             user_queue.pop_front();
             if (cmd.compare(0, 7, "INJECT ") == 0) request(Op::Inject, (uint8_t)std::stoi(cmd.substr(7)));
+            else if (cmd.compare(0, 9, "THROTTLE ") == 0) request(Op::Throttle, (uint8_t)std::stoi(cmd.substr(9)));
             else request(cmd == "03" ? Op::ReadDtc : Op::ClearDtc);
             return;
         }

@@ -23,14 +23,39 @@ import service.InferenceEngine;
 import service.ScenarioCatalog;
 
 /**
- * Chạy thực nghiệm trên ECU mô phỏng thật qua Gateway (docs/giao-thuc/KICH-BAN.md):
- * mỗi kịch bản lặp N lần theo thứ tự xáo trộn (cố định hạt giống 42 để lặp lại được), mỗi lần:
- *   INJECT k -> chờ ổn định -> đọc DTC (đo khứ hồi REQ 03 -> RSP 03) -> chụp 8 PID -> chạy bộ suy luận -> ghi một dòng CSV.
- * Cách chạy: xem run-thuc-nghiem.ps1. Đối số: tệp CSV đầu ra, số lần mỗi kịch bản (mặc định 30).
+ * Chạy thực nghiệm trên ECU mô phỏng thật qua Gateway (docs/giao-thuc/KICH-BAN.md). Hai loại:
+ *
+ * 1. Theo kịch bản (mặc định): mỗi kịch bản lặp N lần theo thứ tự xáo trộn (hạt giống 42 để lặp lại được), mỗi lần:
+ *    INJECT k -> chờ đến khi ECU có mã lỗi (tối đa 30 s; kịch bản ghi DTC bằng bộ giám sát cần thời gian)
+ *    -> đọc DTC (đo khứ hồi REQ 03 -> RSP 03) -> chụp 8 PID -> chạy bộ suy luận -> ghi một dòng CSV.
+ *
+ * 2. Theo điều kiện vận hành (đối số thứ ba "dieu-kien"): 3 lỗi có bộ giám sát (kịch bản 5, 7, 8)
+ *    x 3 mức bàn đạp ga (8 % cầm chừng, 30 %, 60 %) x N lần. Mỗi lần: giữ ga, chờ 3 s cho xe ổn định, INJECT,
+ *    chờ tối đa 30 s xem ECU có ghi mã lỗi không, rồi phân tích ngay lúc đó.
+ *
+ * Cách chạy: xem chay-thuc-nghiem.ps1. Đối số: tệp CSV đầu ra, số lần (mặc định 30), [dieu-kien].
  */
 public class ChayThucNghiem {
 
-    static final long SETTLE_MS = 2500;  // chờ ECU/Gateway cập nhật PID sau khi đổi kịch bản
+    static final long SETTLE_MS = 2500;  // chờ tối thiểu để ECU/Gateway cập nhật PID sau khi đổi kịch bản
+    static final long MAX_WAIT_MS = 30000;  // chờ bộ giám sát ghi mã lỗi tối đa
+    static final long POLL_MS = 500;
+    static final int[] LOI_GIAM_SAT = { 5, 7, 8 };  // quạt làm mát, cảm biến tốc độ, máy phát
+    static final int[] MUC_GA = { 8, 30, 60 };
+
+    /** Đọc DTC mỗi 0,5 s đến khi có mã hoặc hết thời gian; trả thời gian từ lúc INJECT đến khi có mã (ms), -1 nếu không có. */
+    static double choMaLoi(GatewayDataSource source, long batDau) throws Exception {
+        Thread.sleep(SETTLE_MS);
+        while (true) {
+            if (!source.readDtcs().isEmpty()) {
+                return (System.nanoTime() - batDau) / 1e6;
+            }
+            if ((System.nanoTime() - batDau) / 1e6 >= MAX_WAIT_MS) {
+                return -1;
+            }
+            Thread.sleep(POLL_MS);
+        }
+    }
 
     /** Hạng (từ 1) của nguyên nhân đúng trong kết quả, 0 nếu không có. */
     static int rankOf(List<Diagnosis> result, String trueCause) {
@@ -66,6 +91,11 @@ public class ChayThucNghiem {
         }
         RuleBase base = new RuleDao(new Database()).load();
         InferenceEngine engine = new InferenceEngine(base);
+        if (args.length > 2 && args[2].equals("dieu-kien")) {
+            chayDieuKien(source, engine, out, n);
+            return;
+        }
+        source.setThrottle(null);  // bướm ga tự dao động theo kịch bản
         // Đối chứng: chỉ dùng luật theo mã lỗi (bỏ mọi luật có điều kiện PID) để thấy dữ liệu sống đóng góp bao nhiêu
         List<Rule> dtcOnly = base.rules().stream()
                 .filter(r -> r.conditions().stream().allMatch(c -> c.dtc() != null)).toList();
@@ -83,7 +113,8 @@ public class ChayThucNghiem {
         out.getParentFile().mkdirs();
         try (BufferedWriter w = Files.newBufferedWriter(out.toPath(), StandardCharsets.UTF_8)) {
             w.write("run,scenario_id,scenario,true_cause,dtcs,n_dtc,top1,top1_score,rank_true,top1_ok,top3_ok,n_causes,"
-                    + "rank_dtc_only,top1_dtc_only,top3_dtc_only,inject_ms,req03_ms,infer_us,thr,rpm,speed,coolant,iat,maf,volt\n");
+                    + "rank_dtc_only,top1_dtc_only,top3_dtc_only,inject_ms,req03_ms,infer_us,thr,rpm,speed,coolant,iat,maf,volt,"
+                    + "detect_ms\n");
             int run = 0;
             for (int id : order) {
                 run++;
@@ -91,7 +122,7 @@ public class ChayThucNghiem {
                 long t0 = System.nanoTime();
                 source.inject(id);
                 double injectMs = (System.nanoTime() - t0) / 1e6;
-                Thread.sleep(SETTLE_MS);
+                double detectMs = choMaLoi(source, t0);
 
                 long t1 = System.nanoTime();
                 List<Dtc> dtcs = source.readDtcs();
@@ -119,7 +150,7 @@ public class ChayThucNghiem {
                         num(pids.getOrDefault(0x11, Double.NaN)), num(pids.getOrDefault(0x0C, Double.NaN)),
                         num(pids.getOrDefault(0x0D, Double.NaN)), num(pids.getOrDefault(0x05, Double.NaN)),
                         num(pids.getOrDefault(0x0F, Double.NaN)), num(pids.getOrDefault(0x10, Double.NaN)),
-                        num(pids.getOrDefault(0x42, Double.NaN))) + "\n");
+                        num(pids.getOrDefault(0x42, Double.NaN)), detectMs < 0 ? "" : num(detectMs)) + "\n");
                 w.flush();
                 if (run % 20 == 0) {
                     System.out.println("Đã chạy " + run + "/" + order.size());
@@ -127,6 +158,52 @@ public class ChayThucNghiem {
             }
         }
         source.inject(0);  // trả ECU về xe khỏe
+        System.out.println("Xong, ghi " + out.getAbsolutePath());
+        System.exit(0);
+    }
+
+    /** Thực nghiệm theo điều kiện vận hành: lỗi có bộ giám sát có được phát hiện và chẩn đoán đúng ở mức ga này không. */
+    static void chayDieuKien(GatewayDataSource source, InferenceEngine engine, File out, int n) throws Exception {
+        List<int[]> order = new ArrayList<>();
+        for (int id : LOI_GIAM_SAT) {
+            for (int ga : MUC_GA) {
+                for (int i = 0; i < n; i++) {
+                    order.add(new int[] { id, ga });
+                }
+            }
+        }
+        Collections.shuffle(order, new Random(42));
+        out.getParentFile().mkdirs();
+        try (BufferedWriter w = Files.newBufferedWriter(out.toPath(), StandardCharsets.UTF_8)) {
+            w.write("run,scenario_id,scenario,true_cause,throttle_set,detected,detect_ms,dtcs,top1,top1_score,rank_true,"
+                    + "top1_ok,thr,rpm,speed,coolant,volt\n");
+            int run = 0;
+            for (int[] lan : order) {
+                run++;
+                ScenarioCatalog.Scenario s = ScenarioCatalog.ALL.get(lan[0]);
+                source.setThrottle(lan[1]);
+                Thread.sleep(3000);  // vòng tua, tốc độ ổn định theo mức ga trước khi gây lỗi
+                long t0 = System.nanoTime();
+                source.inject(lan[0]);
+                double detectMs = choMaLoi(source, t0);
+                Set<String> codes = new TreeSet<>();
+                source.readDtcs().forEach(d -> codes.add(d.code()));
+                Map<Integer, Double> pids = source.readPids();
+                List<Diagnosis> result = engine.diagnose(codes, pids);
+                int rank = rankOf(result, s.trueCause());
+                w.write(String.join(",", String.valueOf(run), String.valueOf(lan[0]), csv(s.name()), csv(s.trueCause()),
+                        String.valueOf(lan[1]), detectMs < 0 ? "0" : "1", detectMs < 0 ? "" : num(detectMs),
+                        csv(String.join(" ", codes)), csv(result.isEmpty() ? "" : result.get(0).cause().name()),
+                        result.isEmpty() ? "" : num(result.get(0).confidence()), String.valueOf(rank), rank == 1 ? "1" : "0",
+                        num(pids.getOrDefault(0x11, Double.NaN)), num(pids.getOrDefault(0x0C, Double.NaN)),
+                        num(pids.getOrDefault(0x0D, Double.NaN)), num(pids.getOrDefault(0x05, Double.NaN)),
+                        num(pids.getOrDefault(0x42, Double.NaN))) + "\n");
+                w.flush();
+                System.out.println("Đã chạy " + run + "/" + order.size());
+            }
+        }
+        source.setThrottle(null);
+        source.inject(0);
         System.out.println("Xong, ghi " + out.getAbsolutePath());
         System.exit(0);
     }

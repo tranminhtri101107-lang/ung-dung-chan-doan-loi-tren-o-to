@@ -55,6 +55,26 @@ public class KiemThuPhanTich {
         throw new IllegalStateException("Quá thời gian chờ");
     }
 
+    /** Đọc DTC mỗi 0,5 s đến khi có mã cần tìm hoặc hết thời gian. */
+    static boolean waitDtc(GatewayDataSource source, String code, long ms) throws Exception {
+        long end = System.currentTimeMillis() + ms;
+        while (System.currentTimeMillis() < end) {
+            if (source.readDtcs().stream().anyMatch(d -> d.code().equals(code))) {
+                return true;
+            }
+            Thread.sleep(500);
+        }
+        return false;
+    }
+
+    /** Tên nguyên nhân hạng 1 với mã lỗi và PID hiện tại ("" nếu không có kết luận). */
+    static String top1(service.InferenceEngine engine, GatewayDataSource source) throws Exception {
+        java.util.Set<String> codes = new java.util.TreeSet<>();
+        source.readDtcs().forEach(d -> codes.add(d.code()));
+        List<Diagnosis> r = engine.diagnose(codes, source.readPids());
+        return r.isEmpty() ? "" : r.get(0).cause().name();
+    }
+
     public static void main(String[] a) throws Exception {
         AppConfig config = new AppConfig();
         Database db = new Database();
@@ -142,6 +162,32 @@ public class KiemThuPhanTich {
                 unsupported = ex.getMessage().contains("không hỗ trợ");
             }
             check("nguồn dữ liệu giả không hỗ trợ tiêm lỗi: báo rõ", unsupported);
+
+            // 7. Bàn đạp ga và bộ giám sát: lỗi chỉ được ghi ở điều kiện vận hành phù hợp
+            service.InferenceEngine engine = new service.InferenceEngine(new RuleDao(db).load());
+            source.setThrottle(8);  // cầm chừng, xe đứng yên
+            Thread.sleep(2000);
+            source.inject(7);       // mất tín hiệu tốc độ
+            check("P0500 ở cầm chừng: không phát hiện được (tốc độ 0 là bình thường)", !waitDtc(source, "P0500", 6000));
+            source.setThrottle(60); // đạp ga: động cơ kéo xe mà tốc độ đọc vẫn 0
+            check("P0500 khi đạp ga 60 %: ECU ghi mã lỗi trong 8 s", waitDtc(source, "P0500", 8000));
+
+            source.setThrottle(8);
+            Thread.sleep(2000);
+            source.inject(8);       // máy phát hỏng
+            boolean p0562 = waitDtc(source, "P0562", 25000);
+            String top1Idle = top1(engine, source);
+            source.setThrottle(60);
+            Thread.sleep(2500);
+            String top1Rev = top1(engine, source);
+            check("P0562 ghi được cả khi cầm chừng", p0562);
+            check("P0562 cầm chừng: vòng tua thấp nên chưa phân biệt được, ắc quy xếp hạng 1",
+                    top1Idle.startsWith("Ắc quy yếu"));
+            check("P0562 tăng ga trên 1500 vòng/phút mà điện áp vẫn thấp: máy phát xếp hạng 1",
+                    top1Rev.equals(ScenarioCatalog.ALL.get(8).trueCause()));
+
+            source.setThrottle(null);
+            check("bàn đạp ga trở về tự động: Gateway xác nhận", true);  // setThrottle(null) ném lỗi nếu không được xác nhận
 
             // trả ECU về xe khỏe
             source.inject(0);

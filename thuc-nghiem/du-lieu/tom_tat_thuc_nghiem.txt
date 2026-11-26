@@ -1,10 +1,10 @@
-Tổng số lần chạy: 270 (kịch bản lỗi: 240, xe khỏe: 30)
-Đoán ngẫu nhiên (17 nguyên nhân): hạng 1 = 5.9%, top-3 = 17.6%
-Đoán ngẫu nhiên hạng 1 trong ứng viên của mã lỗi (trung bình): 50.4%
-Hạng 1: 210/240 = 87.5% (KTC 95% 82.7-91.1)
-Top-3 : 240/240 = 100.0% (KTC 95% 98.4-100.0)
-Chỉ dùng mã lỗi (bỏ luật PID): hạng 1 = 50.0% (KTC 43.7-56.3), top-3 = 100.0% (KTC 98.4-100.0)
+Tổng số lần chạy: 120 (kịch bản lỗi: 90, xe khỏe: 30)
+Đoán ngẫu nhiên (6 nguyên nhân): hạng 1 = 16.7%, top-3 = 50.0%
+Đoán ngẫu nhiên hạng 1 trong ứng viên của mã lỗi (trung bình): 61.1%
+Hạng 1: 90/90 = 100.0% (KTC 95% 95.9-100.0)
+Top-3 : 90/90 = 100.0% (KTC 95% 95.9-100.0)
+Chỉ dùng mã lỗi (bỏ luật PID): hạng 1 = 33.3% (KTC 24.5-43.6), top-3 = 100.0% (KTC 95.9-100.0)
 Xe khỏe có kết luận sai: 0.0% (0/30)
-Khứ hồi REQ 03 -> RSP 03 (ms): TB 0.695, độ lệch chuẩn 0.116, trung vị 0.687, P95 0.878, lớn nhất 1.085, nhỏ nhất 0.317; ngoại lai 1
-Khứ hồi INJECT (ms): TB 0.660, độ lệch chuẩn 0.126, trung vị 0.645, P95 0.822
-Thời gian suy luận (µs): TB 78.3, trung vị 43.2, P95 141.3, lớn nhất 5422.4
+Khứ hồi REQ 03 -> RSP 03 (ms): TB 0.754, độ lệch chuẩn 0.132, trung vị 0.731, P95 0.976, lớn nhất 1.441, nhỏ nhất 0.540; ngoại lai 2
+Khứ hồi INJECT (ms): TB 0.806, độ lệch chuẩn 0.175, trung vị 0.759, P95 1.179
+Thời gian suy luận (µs): TB 143.0, trung vị 63.6, P95 204.4, lớn nhất 6327.3

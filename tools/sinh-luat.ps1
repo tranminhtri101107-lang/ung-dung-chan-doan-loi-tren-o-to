@@ -13,83 +13,37 @@ $sqlDir = Join-Path $root 'sql'
 $ngayTruyCap = '06/10/2026'
 
 # ---------------- Nguon ----------------
+# Bo luat chi gom 3 ma loi duoc phan tich sau theo dieu kien van hanh: P0217, P0500, P0562
 $nguon = [ordered]@{
-    'S1'  = @('https://apextechnation.com/articles/p0171-code', 'P0171: nguyên nhân theo thứ tự thường gặp, mẫu nhiên liệu cầm chừng/tải')
-    'S2'  = @('https://apextechnation.com/articles/p0300-code', 'P0300: nguyên nhân theo thứ tự thường gặp')
-    'S3'  = @('https://apextechnation.com/articles/p0301-code', 'P0301: nguyên nhân bỏ máy xy-lanh 1')
-    'S4'  = @('https://apextechnation.com/articles/p0172-code', 'P0172: nguyên nhân hỗn hợp đậm')
-    'S5'  = @('https://apextechnation.com/articles/p0335-code', 'P0335: cảm biến trục khuỷu, đồng hồ vòng tua')
-    'S6'  = @('https://apextechnation.com/articles/p0420-code', 'P0420: hiệu suất bộ xúc tác')
-    'S7'  = @('https://apextechnation.com/articles/p0500-vehicle-speed-sensor-code', 'P0500: cảm biến tốc độ xe, tốc độ đọc được bằng 0 khi đang chạy')
-    'S8'  = @('https://apextechnation.com/articles/p0118-ect-high-code', 'P0118: nhiệt độ nước đọc -40 °C khi mạch hở (điện áp cao, điện trở rất lớn)')
-    'S9'  = @('https://apextechnation.com/articles/p0110-p0113-iat-sensor-codes', 'P0113: nhiệt độ khí nạp đọc -40 °C khi mạch hở')
-    'S10' = @('https://icarsoft.com/knowledge/article/p0171-diagnose-and-clear', 'P0171: nguyên nhân, "rough or high idle", so lưu lượng MAF ở cầm chừng')
-    'S11' = @('https://www.icarsoft-us.com/blogs/obd-ii-code/p0217', 'P0217: nguyên nhân quá nhiệt, nhiệt độ tăng khi kẹt xe/cầm chừng thì nghi quạt')
-    'S12' = @('https://www.icarsoft-us.com/blogs/news/p0562-code', 'P0562: nguyên nhân điện áp thấp (ắc quy, cực/mát, máy phát, dây đai)')
-    'S13' = @('https://www.icarsoft-us.com/blogs/news/p0117-code', 'P0117: nguyên nhân (cảm biến, dây/giắc, mức nước làm mát). Lưu ý: trang này viết nhiệt độ đọc "lạnh" khi mạch thấp, mâu thuẫn với S14 và với đặc tính NTC; xem ghi chú')
-    'S14' = @('https://www.obd-codes.com/p0117', 'P0117: điện áp tín hiệu rất thấp (khoảng dưới 0,2 V) tương ứng nhiệt độ rất cao (hơn 135 °C); rút giắc thì số đọc về cực lạnh. CHỈ XEM ĐƯỢC TÓM TẮT TRONG KẾT QUẢ TÌM KIẾM, trang chặn truy cập trực tiếp')
+    'S1'  = @('https://www.icarsoft-us.com/blogs/obd-ii-code/p0217', 'P0217: nguyên nhân quá nhiệt theo thứ tự (thiếu nước/rò rỉ, quạt, van hằng nhiệt); nhiệt độ tăng khi kẹt xe/cầm chừng thì nghi quạt')
+    'S2'  = @('https://apextechnation.com/articles/p0500-vehicle-speed-sensor-code', 'P0500: cảm biến tốc độ xe, dây dẫn, liên lạc ABS; tốc độ đọc được bằng 0 khi xe đang chạy')
+    'S3'  = @('https://www.icarsoft-us.com/blogs/news/p0562-code', 'P0562: nguyên nhân điện áp thấp (ắc quy, đầu cực/dây mát, máy phát, bộ điều áp, dây đai)')
     'W1'  = @('https://en.wikipedia.org/wiki/OBD-II_PIDs', 'Công thức các PID Mode 01 (0x04, 0x05, 0x0C, 0x0D, 0x0F, 0x10, 0x11, 0x42)')
 }
 
 # ---------------- Nguyen nhan ----------------
 $nn = [ordered]@{
-    'N01' = @('Rò rỉ chân không hoặc khí lọt vào đường nạp', 'Kiểm tra ống chân không, gioăng cổ hút, ống gió sau cảm biến MAF, ống PCV; nghe tiếng rít; thử rò rỉ bằng khói. Rò chân không thường làm vòng tua cầm chừng cao hoặc không đều.')
-    'N02' = @('Cảm biến MAF sai lệch (bẩn hoặc hỏng)', 'Vệ sinh và kiểm tra cảm biến MAF; so lưu lượng khí (g/s) ở cầm chừng với thông số của động cơ. Bẩn thường báo thiếu lưu lượng (hỗn hợp nhạt), hỏng có thể báo dư (hỗn hợp đậm).')
-    'N03' = @('Áp suất nhiên liệu bất thường (bơm yếu, lọc tắc, bộ điều áp)', 'Đo áp suất ray nhiên liệu theo thông số hãng, kiểm tra lọc nhiên liệu, bơm và bộ điều áp; thử cả khi tăng tải.')
-    'N04' = @('Kim phun rò rỉ hoặc bẩn', 'Kiểm tra kim phun (độ kín, lượng phun, cân bằng giữa các xy-lanh); kim phun rò thường làm đậm hỗn hợp ở cầm chừng.')
-    'N05' = @('Bugi mòn', 'Tháo kiểm tra bugi, đo khe hở điện cực, thay theo chu kỳ bảo dưỡng; bugi quá hạn buộc bobin phải tăng điện áp đánh lửa.')
-    'N06' = @('Bobin đánh lửa hỏng', 'Hoán đổi bobin giữa xy-lanh nghi ngờ và xy-lanh khác rồi xem lỗi có chuyển theo không (swap test); đo điện trở, kiểm tra giắc.')
-    'N07' = @('Cảm biến nhiệt độ nước làm mát hoặc mạch tín hiệu hỏng', 'Đo điện trở cảm biến theo nhiệt độ, rút giắc xem số đọc có đổi không, kiểm tra dây tín hiệu ngắn mạch hoặc hở mạch, giắc ăn mòn.')
-    'N08' = @('Cảm biến nhiệt độ khí nạp hoặc mạch tín hiệu hỏng', 'Kiểm tra dây và giắc cảm biến (hở mạch, ăn mòn, chân giắc lùi), đo điện trở cảm biến; nếu điện trở không đổi theo nhiệt độ thì thay cảm biến.')
-    'N09' = @('Thiếu nước làm mát hoặc rò rỉ hệ thống làm mát', 'Kiểm tra mức nước khi động cơ nguội, tìm vết rò ở két nước, ống, nắp két; thử áp hệ thống làm mát.')
-    'N10' = @('Quạt làm mát không hoạt động', 'Kiểm tra lệnh điều khiển quạt, rơ-le, cầu chì, mô-tơ quạt; xem nhiệt độ có tăng khi cầm chừng hoặc kẹt xe không.')
-    'N11' = @('Van hằng nhiệt kẹt hoặc dòng nước làm mát bị hạn chế', 'Kiểm tra nhiệt độ hai đầu ống két, thử độ mở của van hằng nhiệt, kiểm tra dòng nước.')
-    'N12' = @('Cảm biến vị trí trục khuỷu hoặc dây/giắc tín hiệu hỏng', 'Đo tín hiệu cảm biến bằng dao động ký, kiểm tra khe hở, giắc, dây và bánh răng/vòng tín hiệu; chú ý tín hiệu mất xung hoặc mất khi nóng máy.')
-    'N13' = @('Bộ xúc tác xuống cấp', 'So tín hiệu cảm biến O2 trước và sau xúc tác; loại trừ bỏ máy, rò rỉ khí xả và cảm biến O2 trước khi kết luận thay bộ xúc tác.')
-    'N14' = @('Cảm biến O2 sau xúc tác hỏng hoặc rò rỉ đường xả', 'Kiểm tra rò rỉ ống xả trước cảm biến, dây giắc và tín hiệu của cảm biến O2 sau xúc tác.')
-    'N15' = @('Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)', 'Theo dõi PID tốc độ khi chạy thử: bằng 0 là mất tín hiệu, nhảy loạn là dây hoặc cảm biến chập chờn; kiểm tra cảm biến tốc độ bánh xe/hộp số, vòng răng, dây và liên lạc giữa mô-đun ABS và ECM.')
-    'N16' = @('Ắc quy yếu hoặc đầu cực, dây mát kém', 'Đo điện áp và thử tải ắc quy; làm sạch, siết chặt đầu cực và dây mát; kiểm tra rò điện ký sinh.')
-    'N17' = @('Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)', 'Đo điện áp khi nổ máy (thường khoảng 13,5 đến 14,7 V), kiểm tra máy phát, bộ điều áp, dây đai và độ căng.')
+    'N01' = @('Thiếu nước làm mát hoặc rò rỉ hệ thống làm mát', 'Kiểm tra mức nước khi động cơ nguội, tìm vết rò ở két nước, ống, nắp két; thử áp hệ thống làm mát.')
+    'N02' = @('Quạt làm mát không hoạt động', 'Kiểm tra lệnh điều khiển quạt, rơ-le, cầu chì, mô-tơ quạt; xem nhiệt độ có tăng khi cầm chừng hoặc kẹt xe không.')
+    'N03' = @('Van hằng nhiệt kẹt hoặc dòng nước làm mát bị hạn chế', 'Kiểm tra nhiệt độ hai đầu ống két, thử độ mở của van hằng nhiệt, kiểm tra dòng nước.')
+    'N04' = @('Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)', 'Theo dõi PID tốc độ khi chạy thử: bằng 0 là mất tín hiệu, nhảy loạn là dây hoặc cảm biến chập chờn; kiểm tra cảm biến tốc độ bánh xe/hộp số, vòng răng, dây và liên lạc giữa mô-đun ABS và ECM.')
+    'N05' = @('Ắc quy yếu hoặc đầu cực, dây mát kém', 'Đo điện áp và thử tải ắc quy; làm sạch, siết chặt đầu cực và dây mát; kiểm tra rò điện ký sinh.')
+    'N06' = @('Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)', 'Đo điện áp khi nổ máy (thường khoảng 13,5 đến 14,7 V), kiểm tra máy phát, bộ điều áp, dây đai và độ căng.')
 }
 
 # ---------------- Luat ----------------
-# Dieu kien: 'D:P0171' = co ma loi; 'P:0x11<12' = PID (hex) so sanh voi nguong (gia tri vat ly: %, C, vong/phut, km/h, g/s, V).
+# Dieu kien: 'D:P0217' = co ma loi; 'P:0x05>=105' = PID (hex) so sanh voi nguong (gia tri vat ly: %, C, vong/phut, km/h, V).
 # Moi dong: ma luat, nguyen nhan, diem tin cay, danh sach dieu kien (AND), ghi chu co so, nguon
 $luat = @(
-    @('R01', 'N01', 0.45, @('D:P0171'),                                 'Rò chân không là nguyên nhân thường gặp số 1 của P0171',                        'S1;S10'),
-    @('R02', 'N01', 0.75, @('D:P0171', 'P:0x11<12', 'P:0x0C>1100'),      'P0171 kèm cầm chừng (bướm ga dưới 12 %) mà vòng tua cao hơn 1100: khớp mô tả "cầm chừng cao/không đều" của rò chân không', 'S10'),
-    @('R03', 'N01', 0.30, @('D:P0300'),                                 'Rò chân không là nguyên nhân thường gặp số 2 của P0300',                        'S2'),
-    @('R04', 'N02', 0.30, @('D:P0171'),                                 'MAF bẩn là nguyên nhân thường gặp số 2 của P0171',                              'S1;S10'),
-    @('R05', 'N02', 0.70, @('D:P0171', 'P:0x11<12', 'P:0x10<1.8'),       'P0171 kèm cầm chừng mà lưu lượng MAF dưới 1,8 g/s: MAF báo thiếu lưu lượng so với cầm chừng bình thường', 'S10'),
-    @('R06', 'N02', 0.20, @('D:P0172'),                                 'MAF báo dư lưu lượng là nguyên nhân thường gặp số 3 của P0172',                  'S4'),
-    @('R07', 'N02', 0.65, @('D:P0172', 'P:0x11<12', 'P:0x10>4.5'),      'P0172 kèm cầm chừng mà lưu lượng MAF trên 4,5 g/s: MAF báo dư lưu lượng', 'S4'),
-    @('R08', 'N03', 0.20, @('D:P0171'),                                 'Bơm yếu/lọc tắc là nguyên nhân thường gặp số 3-4 của P0171',                    'S1;S10'),
-    @('R09', 'N03', 0.30, @('D:P0172'),                                 'Áp suất nhiên liệu quá cao (bộ điều áp) là nguyên nhân thường gặp số 2 của P0172', 'S4'),
-    @('R10', 'N03', 0.20, @('D:P0300'),                                 'Áp suất nhiên liệu thấp là nguyên nhân thường gặp số 3 của P0300',              'S2'),
-    @('R11', 'N04', 0.45, @('D:P0172'),                                 'Kim phun rò là nguyên nhân thường gặp số 1 của P0172',                          'S4'),
-    @('R12', 'N04', 0.15, @('D:P0301'),                                 'Kim phun xy-lanh 1 bẩn/rò nằm trong danh sách nguyên nhân của P0301',            'S3'),
-    @('R13', 'N05', 0.45, @('D:P0300'),                                 'Bugi mòn là nguyên nhân thường gặp số 1 của P0300',                             'S2'),
-    @('R14', 'N05', 0.40, @('D:P0301'),                                 'Bugi mòn/hỏng nằm trong danh sách nguyên nhân của P0301',                        'S3'),
-    @('R15', 'N06', 0.35, @('D:P0301'),                                 'Bobin (coil-on-plug) hỏng nằm trong danh sách nguyên nhân của P0301',            'S3'),
-    @('R16', 'N07', 0.55, @('D:P0117'),                                 'Cảm biến hỏng và dây/giắc là hai nguyên nhân đầu của P0117',                    'S13'),
-    @('R17', 'N07', 0.85, @('D:P0117', 'P:0x05>=150'),                  'P0117 kèm nhiệt độ nước đọc từ 150 °C trở lên (vô lý vì mạch điện áp thấp giống nóng cực độ): lỗi cảm biến hoặc dây, không phải nóng thật', 'S14'),
-    @('R18', 'N07', 0.55, @('D:P0118'),                                 'Dây đứt, giắc ăn mòn, cảm biến hỏng là các nguyên nhân đầu của P0118',          'S8'),
-    @('R19', 'N07', 0.85, @('D:P0118', 'P:0x05<=-30'),                  'P0118 kèm nhiệt độ nước đọc -40 °C: mạch hở, cảm biến hoặc dây', 'S8'),
-    @('R20', 'N08', 0.55, @('D:P0113'),                                 'Mạch hở, giắc ăn mòn, cảm biến hỏng là các nguyên nhân đầu của P0113',          'S9'),
-    @('R21', 'N08', 0.85, @('D:P0113', 'P:0x0F<=-30'),                  'P0113 kèm nhiệt độ khí nạp đọc -40 °C: mạch hở, cảm biến hoặc dây', 'S9'),
-    @('R22', 'N09', 0.45, @('D:P0217'),                                 'Thiếu nước làm mát hoặc rò rỉ là nguyên nhân số 1 của P0217',                    'S11'),
-    @('R23', 'N10', 0.30, @('D:P0217'),                                 'Hệ thống quạt làm mát là nguyên nhân số 2 của P0217',                           'S11'),
-    @('R24', 'N10', 0.60, @('D:P0217', 'P:0x05>=105', 'P:0x0D<10'),     'P0217 kèm nhiệt độ nước từ 105 °C trở lên khi xe đứng yên: nhiệt độ tăng ở cầm chừng/kẹt xe là dấu hiệu nghi quạt', 'S11'),
-    @('R25', 'N11', 0.20, @('D:P0217'),                                 'Van hằng nhiệt/hạn chế dòng nước là nguyên nhân số 3 của P0217',                'S11'),
-    @('R26', 'N12', 0.60, @('D:P0335'),                                 'Cảm biến hỏng và dây/giắc là hai nguyên nhân đầu của P0335',                    'S5'),
-    @('R27', 'N12', 0.85, @('D:P0335', 'P:0x0C<100'),                   'P0335 kèm vòng tua đọc dưới 100: ECM không nhận được tín hiệu vòng tua', 'S5'),
-    @('R28', 'N13', 0.55, @('D:P0420'),                                 'Bộ xúc tác mòn là nguyên nhân số 1 của P0420',                                  'S6'),
-    @('R29', 'N14', 0.30, @('D:P0420'),                                 'Rò rỉ đường xả hoặc cảm biến O2 sau hỏng nằm trong danh sách nguyên nhân của P0420', 'S6'),
-    @('R30', 'N15', 0.60, @('D:P0500'),                                 'Cảm biến, dây dẫn hoặc liên lạc ABS-ECM là các nguyên nhân của P0500',          'S7'),
-    @('R31', 'N15', 0.85, @('D:P0500', 'P:0x0D<1', 'P:0x11>40'),        'P0500 kèm tốc độ đọc 0 khi bướm ga trên 40 % (đang chạy): tín hiệu tốc độ bị mất', 'S7'),
-    @('R32', 'N16', 0.45, @('D:P0562'),                                 'Ắc quy yếu và đầu cực/dây mát kém là hai nguyên nhân đầu của P0562',             'S12'),
-    @('R33', 'N17', 0.30, @('D:P0562'),                                 'Máy phát, bộ điều áp, dây đai là nguyên nhân tiếp theo của P0562',               'S12'),
-    @('R34', 'N17', 0.70, @('D:P0562', 'P:0x42<12.5', 'P:0x0C>1500'),   'P0562 kèm điện áp dưới 12,5 V khi động cơ đang chạy trên 1500 vòng/phút: hệ thống sạc không nâng được điện áp', 'S12')
+    @('R01', 'N01', 0.45, @('D:P0217'),                                 'Thiếu nước làm mát hoặc rò rỉ là nguyên nhân số 1 của P0217',                    'S1'),
+    @('R02', 'N02', 0.30, @('D:P0217'),                                 'Hệ thống quạt làm mát là nguyên nhân số 2 của P0217',                           'S1'),
+    @('R03', 'N02', 0.60, @('D:P0217', 'P:0x05>=105', 'P:0x0D<10'),     'P0217 kèm nhiệt độ nước từ 105 °C trở lên khi xe đứng yên: nhiệt độ tăng ở cầm chừng/kẹt xe là dấu hiệu nghi quạt', 'S1'),
+    @('R04', 'N03', 0.20, @('D:P0217'),                                 'Van hằng nhiệt/hạn chế dòng nước là nguyên nhân số 3 của P0217',                'S1'),
+    @('R05', 'N04', 0.60, @('D:P0500'),                                 'Cảm biến, dây dẫn hoặc liên lạc ABS-ECM là các nguyên nhân của P0500',          'S2'),
+    @('R06', 'N04', 0.85, @('D:P0500', 'P:0x0D<1', 'P:0x11>40'),        'P0500 kèm tốc độ đọc 0 khi bướm ga trên 40 % (đang chạy): tín hiệu tốc độ bị mất', 'S2'),
+    @('R07', 'N05', 0.45, @('D:P0562'),                                 'Ắc quy yếu và đầu cực/dây mát kém là hai nguyên nhân đầu của P0562',             'S3'),
+    @('R08', 'N06', 0.30, @('D:P0562'),                                 'Máy phát, bộ điều áp, dây đai là nguyên nhân tiếp theo của P0562',               'S3'),
+    @('R09', 'N06', 0.70, @('D:P0562', 'P:0x42<12.5', 'P:0x0C>1500'),   'P0562 kèm điện áp dưới 12,5 V khi động cơ đang chạy trên 1500 vòng/phút: hệ thống sạc không nâng được điện áp', 'S3')
 )
 
 function Parse-Dk([string]$s) {
@@ -117,10 +71,16 @@ $sb = New-Object System.Text.StringBuilder
 [void]$sb.AppendLine('   Script 05: nap bo luat chan doan (NguyenNhan, Luat, DieuKienLuat).')
 [void]$sb.AppendLine('   SINH TU DONG boi tools/sinh-luat.ps1 - KHONG SUA TAY, sua file do roi chay lai.')
 [void]$sb.AppendLine('   Noi dung, nguon va uoc luong diem tin cay: docs/du-lieu/LUAT-CHAN-DOAN.md.')
-[void]$sb.AppendLine('   Chay lai nhieu lan khong loi (kiem tra ton tai truoc khi them).')
+[void]$sb.AppendLine('   Dung lai bo luat tu dau: xoa luat va nguyen nhan cu roi nap moi; chay lai nhieu lan khong loi.')
+[void]$sb.AppendLine('   Nguyen nhan con duoc ket qua phan tich cu tham chieu thi khong xoa duoc: xoa lich su chan doan truoc.')
 [void]$sb.AppendLine('   ============================================================ */')
 [void]$sb.AppendLine('')
 [void]$sb.AppendLine('USE ChanDoanXe;')
+[void]$sb.AppendLine('GO')
+[void]$sb.AppendLine('')
+[void]$sb.AppendLine('-- Xoa bo luat cu (DieuKienLuat tu xoa theo Luat nho ON DELETE CASCADE)')
+[void]$sb.AppendLine('DELETE FROM dbo.Luat;')
+[void]$sb.AppendLine('DELETE FROM dbo.NguyenNhan WHERE MaNN NOT IN (SELECT MaNN FROM dbo.KetQuaPhanTich);')
 [void]$sb.AppendLine('GO')
 [void]$sb.AppendLine('')
 [void]$sb.AppendLine('-- Nguyen nhan')
@@ -184,14 +144,14 @@ $md = New-Object System.Text.StringBuilder
 [void]$md.AppendLine('')
 [void]$md.AppendLine('## 1. Cách đọc')
 [void]$md.AppendLine('')
-[void]$md.AppendLine("- **Quan hệ 'mã lỗi → nguyên nhân khả dĩ' lấy từ tài liệu kỹ thuật công khai** ghi ở mục 4 (truy cập $ngayTruyCap). Đây là nguồn thứ cấp trên mạng, **không phải SAE J1979/J2012** và không phải tài liệu của một hãng xe cụ thể. Mỗi luật ghi mã nguồn (S1, S2, ...) tương ứng ở cột *Nguồn*.")
+[void]$md.AppendLine("- **Quan hệ 'mã lỗi → nguyên nhân khả dĩ' lấy từ tài liệu kỹ thuật công khai** ghi ở mục 4 (truy cập $ngayTruyCap). Đây là nguồn thứ cấp trên mạng, **không phải SAE J1979/J2012** và không phải tài liệu của một hãng xe cụ thể. Mỗi luật ghi mã nguồn (S1, S2, S3) tương ứng ở cột *Nguồn*.")
 [void]$md.AppendLine('- **Điểm tin cậy do tác giả đặt**, không phải số đo thực nghiệm: nguyên nhân đứng đầu danh sách của nguồn lấy 0,45, thứ hai 0,30, thứ ba 0,20, từ thứ tư trở đi 0,15 đến 0,08. Luật có thêm điều kiện giá trị PID (so với mã lỗi một mình) được đặt cao hơn (0,60 đến 0,85) vì chứng cứ mạnh hơn. Điểm chỉ dùng để xếp hạng.')
-[void]$md.AppendLine('- **Ngưỡng PID** (ví dụ vòng tua trên 1100 khi cầm chừng) do tác giả chọn theo mô hình mô phỏng của ECU giả lập, **không phải thông số của hãng xe**. Hướng của dấu hiệu (ví dụ nhiệt độ đọc -40 °C khi mạch hở) có nguồn; con số cụ thể thì không.')
+[void]$md.AppendLine('- **Ngưỡng PID** (ví dụ nhiệt độ nước từ 105 °C khi xe đứng yên) do tác giả chọn theo mô hình mô phỏng của ECU giả lập, **không phải thông số của hãng xe**. Hướng của dấu hiệu (ví dụ nhiệt độ tăng khi kẹt xe thì nghi quạt) có nguồn; con số cụ thể thì không.')
 [void]$md.AppendLine('- Một luật khớp khi **mọi** điều kiện của nó đúng (phép VÀ). Khi nhiều luật cùng ủng hộ một nguyên nhân, điểm được gộp theo công thức của MYCIN: c = c1 + c2 × (1 − c1).')
-[void]$md.AppendLine('- **Mâu thuẫn giữa các nguồn:** về P0117 (mạch điện áp thấp), nguồn S13 viết cảm biến báo nhiệt độ lạnh còn nguồn S14 viết báo nhiệt độ cực nóng. Bộ luật theo S14 vì đúng với đặc tính cảm biến NTC (nóng thì điện trở giảm, điện áp tín hiệu giảm) và đối xứng với P0118 ở S8 (mạch hở, điện áp cao, báo -40 °C). S14 chỉ đọc được qua tóm tắt của công cụ tìm kiếm. Nên đối chiếu thêm với tài liệu của hãng.')
-[void]$md.AppendLine('- Các luật chỉ dùng 8 PID của đề tài (không có PID hiệu chỉnh nhiên liệu), nên một số cặp nguyên nhân chỉ phân biệt được yếu (ví dụ bugi và bobin cùng gây P0301). Đây là giới hạn thật của hệ thống và được nêu trong báo cáo.')
+[void]$md.AppendLine('- **Phạm vi:** bộ luật chỉ gồm 3 mã lỗi được phân tích sâu theo điều kiện vận hành (P0217, P0500, P0562), mỗi mã có bộ giám sát trong ECU mô phỏng. Danh mục 12 mã lỗi trong CSDL vẫn giữ để tra cứu mô tả.')
+[void]$md.AppendLine('- Các luật chỉ dùng 8 PID của đề tài (không có PID hiệu chỉnh nhiên liệu), nên một số cặp nguyên nhân chỉ phân biệt được yếu (ví dụ thiếu nước làm mát và van hằng nhiệt cùng gây P0217, chỉ có luật theo mã lỗi). Đây là giới hạn thật của hệ thống và được nêu trong báo cáo.')
 [void]$md.AppendLine('')
-[void]$md.AppendLine('## 2. Nguyên nhân khả dĩ (17)')
+[void]$md.AppendLine('## 2. Nguyên nhân khả dĩ ($($nn.Count))')
 [void]$md.AppendLine('')
 [void]$md.AppendLine('| Mã | Nguyên nhân | Gợi ý kiểm tra |')
 [void]$md.AppendLine('|---|---|---|')
@@ -199,7 +159,7 @@ foreach ($k in $nn.Keys) { [void]$md.AppendLine("| $k | $($nn[$k][0]) | $($nn[$k
 [void]$md.AppendLine('')
 [void]$md.AppendLine("## 3. Luật ($($luat.Count))")
 [void]$md.AppendLine('')
-[void]$md.AppendLine('Ký hiệu điều kiện: `DTC P0171` là mã lỗi đang lưu; `PID 0x11 < 12` là giá trị vật lý của PID (0x04 tải %, 0x05 nhiệt độ nước °C, 0x0C vòng tua, 0x0D tốc độ km/h, 0x0F nhiệt độ khí nạp °C, 0x10 MAF g/s, 0x11 bướm ga %, 0x42 điện áp V).')
+[void]$md.AppendLine('Ký hiệu điều kiện: `DTC P0217` là mã lỗi đang lưu; `PID 0x05 >= 105` là giá trị vật lý của PID (0x04 tải %, 0x05 nhiệt độ nước °C, 0x0C vòng tua, 0x0D tốc độ km/h, 0x0F nhiệt độ khí nạp °C, 0x10 MAF g/s, 0x11 bướm ga %, 0x42 điện áp V).')
 [void]$md.AppendLine('')
 [void]$md.AppendLine('| Luật | Nguyên nhân | Điều kiện (VÀ) | Điểm | Cơ sở | Nguồn |')
 [void]$md.AppendLine('|---|---|---|---|---|---|')
@@ -212,13 +172,13 @@ foreach ($r in $luat) {
 [void]$md.AppendLine('')
 foreach ($k in $nguon.Keys) { [void]$md.AppendLine("- **$k** $($nguon[$k][0]) : $($nguon[$k][1])") }
 [void]$md.AppendLine('')
-[void]$md.AppendLine('Các trang Advance Auto Parts, obd-codes.com, autobarn, engine-codes, go-parts, Edmunds chặn truy cập trực tiếp (HTTP 403) nên **không** dùng làm nguồn trích dẫn, trừ S14 ghi chú ở trên.')
+[void]$md.AppendLine('Các trang Advance Auto Parts, obd-codes.com, autobarn, engine-codes, go-parts, Edmunds chặn truy cập trực tiếp (HTTP 403) nên **không** dùng làm nguồn trích dẫn.')
 [void]$md.AppendLine('')
 [void]$md.AppendLine('## 5. Ghi chú')
 [void]$md.AppendLine('')
-[void]$md.AppendLine('1. Điểm tin cậy và ngưỡng PID của 34 luật ở mục 3 do tác giả đặt (xem mục 1).')
-[void]$md.AppendLine('2. Nguồn S14 (P0117) chỉ xem được qua tóm tắt của công cụ tìm kiếm.')
-[void]$md.AppendLine('3. Muốn đổi luật: sửa trong `sinh-luat.ps1`, chạy lại, nạp lại CSDL và chạy lại thực nghiệm (`quy-trinh-thuc-nghiem.ps1`).')
+[void]$md.AppendLine("1. Điểm tin cậy và ngưỡng PID của $($luat.Count) luật ở mục 3 do tác giả đặt (xem mục 1).")
+[void]$md.AppendLine('2. Danh mục 12 mã lỗi (tra cứu mô tả) nằm ở docs/du-lieu/DOI-CHIEU-NGUON.md; bộ luật chỉ cho 3 mã.')
+[void]$md.AppendLine('3. Muốn đổi luật: sửa trong `sinh-luat.ps1`, chạy lại, nạp lại CSDL và chạy lại thực nghiệm (`thuc-nghiem/chay-thuc-nghiem.ps1`).')
 [IO.File]::WriteAllText((Join-Path $docs 'LUAT-CHAN-DOAN.md'), $md.ToString(), (New-Object Text.UTF8Encoding($false)))
 "Da sinh $($luat.Count) luat, $($nn.Count) nguyen nhan."
 

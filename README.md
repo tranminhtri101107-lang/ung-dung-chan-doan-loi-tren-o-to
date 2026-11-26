@@ -12,8 +12,8 @@ ECU động cơ mô phỏng (C++)  <-- vcan0 (SocketCAN) -->  Gateway (C++)  <--
 ```
 
 - OBD-II: yêu cầu 0x7DF, phản hồi 0x7E8; Mode 01 (8 PID), 03 (đọc tối đa 2 DTC, không dùng ISO-TP), 04 (xóa DTC).
-- Tiêm lỗi: 9 kịch bản (0 là xe khỏe), khung điều khiển 0x6F0 / xác nhận 0x6F8, lệnh Gateway `INJECT k`.
-- Bộ suy luận: 17 nguyên nhân, 34 luật IF-THEN lưu trong CSDL, gộp độ tin cậy theo MYCIN.
+- Tiêm lỗi: 4 kịch bản (0 xe khỏe, 1 quạt làm mát hỏng, 2 mất tín hiệu tốc độ, 3 máy phát hỏng), khung điều khiển 0x6F0 / xác nhận 0x6F8, lệnh Gateway `INJECT k`; bàn đạp ga `THROTTLE t`. ECU không ghi sẵn mã lỗi: bộ giám sát ghi P0217, P0500, P0562 theo điều kiện vận hành.
+- Bộ suy luận: 6 nguyên nhân, 9 luật IF-THEN cho 3 mã lỗi, lưu trong CSDL, gộp độ tin cậy theo MYCIN; danh mục 12 mã lỗi để tra cứu.
 - Giao diện kiểu máy chẩn đoán xưởng (sáng, đọc rõ trên máy chiếu), tự vẽ bằng Java2D: đồng hồ có kim, biểu đồ, icon, hiệu ứng; không thư viện ngoài ngoài FlatLaf.
 - Quản lý xe (biển số chuẩn hóa, VIN, số km, chủ xe), lịch sử theo phiên và xuất phiếu chẩn đoán HTML, nhắc bảo dưỡng theo chu kỳ (Toyota Việt Nam), tra cứu DTC kèm giải nghĩa mã và nguyên nhân từ bộ luật.
 
@@ -60,11 +60,11 @@ Các màn hình khác (quản lý xe, lịch sử, bảo dưỡng, tra cứu DTC
 - `powershell -ExecutionPolicy Bypass -File tests\chay-kiem-thu.ps1` chạy kiểm thử bộ suy luận, bảo dưỡng và các quy tắc nghiệp vụ; thêm `-CoGateway` để kiểm thử đầu-cuối với máy ảo.
 - `powershell -ExecutionPolicy Bypass -File thuc-nghiem\chay-thuc-nghiem.ps1` chạy 30 lần mỗi kịch bản rồi phân tích (tỉ lệ đúng kèm khoảng tin cậy Wilson, thống kê độ trễ, biểu đồ) bằng `PhanTichThucNghiem.java`; thêm `-ChiPhanTich` để chỉ phân tích lại số liệu đã có.
 
-Kết quả 270 lần chạy: nguyên nhân đúng ở hạng 1 là 85,0 % (204/240 lần của 8 kịch bản lỗi), so với 50,0 % khi chỉ dùng mã lỗi và 50,4 % khi đoán ngẫu nhiên trong các nguyên nhân ứng viên; đọc mã lỗi mất trung bình khoảng 1,6 ms (độ trễ phần mềm). Kết quả chỉ có ý nghĩa trong môi trường mô phỏng: bộ luật và kịch bản do cùng một tác giả soạn.
+Kết quả 120 lần chạy: nguyên nhân đúng ở hạng 1 là 100 % (90/90 lần của 3 kịch bản lỗi, ở bướm ga tự động của kịch bản), so với 33,3 % khi chỉ dùng mã lỗi và 61,1 % khi đoán ngẫu nhiên trong các nguyên nhân ứng viên; đọc mã lỗi mất trung bình khoảng 0,75 ms (độ trễ phần mềm). Thực nghiệm theo mức bàn đạp ga (90 lần) cho thấy giới hạn: P0500 không phát hiện được ở cầm chừng, P0217 không xuất hiện khi xe chạy, P0562 ở cầm chừng bị xếp ắc quy yếu hạng 1. Kết quả chỉ có ý nghĩa trong môi trường mô phỏng: bộ luật và kịch bản do cùng một tác giả soạn.
 
 ## Giới hạn
 
-`vcan` chỉ mô phỏng ở mức khung (không có điện áp, tốc độ bit, phân xử bit); một ECU, 12 DTC, 8 PID; danh mục DTC/PID đối chiếu với nguồn thứ cấp, không có bản gốc SAE J1979/J2012.
+`vcan` chỉ mô phỏng ở mức khung (không có điện áp, tốc độ bit, phân xử bit); một ECU, 12 DTC (bộ luật chỉ cho 3 mã), 8 PID; danh mục DTC/PID đối chiếu với nguồn thứ cấp, không có bản gốc SAE J1979/J2012.
 
 ---
 Phiên bản đầu tiên được thực hiện trong khuôn khổ học phần Đồ án Cơ sở 2, Trường ĐH Công nghệ Thông tin và Truyền thông Việt - Hàn (VKU), 2026.

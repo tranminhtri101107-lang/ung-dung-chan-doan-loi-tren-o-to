@@ -29,7 +29,7 @@ import javax.imageio.ImageIO;
  */
 public class PhanTichThucNghiem {
 
-    static final int SO_NGUYEN_NHAN = 17;   // số nguyên nhân khả dĩ trong cơ sở tri thức
+    static final int SO_NGUYEN_NHAN = 6;    // số nguyên nhân khả dĩ trong cơ sở tri thức
     static final double Z = 1.959964;       // z của mức tin cậy 95 %
 
     // ================= Đọc CSV =================
@@ -369,7 +369,7 @@ public class PhanTichThucNghiem {
             chuGiua(g, "KB" + k.id(), cx, y0 + h + 18);
         }
         chuGiua(g, "Kịch bản", x0 + w / 2.0, y0 + h + 36);
-        // Đường mốc đoán ngẫu nhiên trong 17 nguyên nhân
+        // Đường mốc đoán ngẫu nhiên trong 6 nguyên nhân
         g.setStroke(NET_CHAM);
         g.setColor(XANH.darker());
         g.drawLine(x0, (int) Y.applyAsDouble(nn1), x0 + w, (int) Y.applyAsDouble(nn1));
@@ -381,8 +381,8 @@ public class PhanTichThucNghiem {
         int ly = y0 + h + 58;
         oChuThich(g, x0, ly, XANH, "Hạng 1 (cột đặc, số trên đầu cột)", false, null);
         oChuThich(g, x0 + 420, ly, CAM, "Trong 3 hạng đầu (cột sọc chéo)", true, null);
-        oChuThich(g, x0, ly + 20, XANH.darker(), vi(f("Đoán ngẫu nhiên hạng 1 trong 17 nguyên nhân (%.1f %%)", 100 * nn1)), false, NET_CHAM);
-        oChuThich(g, x0 + 420, ly + 20, CAM.darker(), vi(f("Đoán ngẫu nhiên top-3 trong 17 nguyên nhân (%.1f %%)", 100 * nn3)), false, NET_GACH_DAI);
+        oChuThich(g, x0, ly + 20, XANH.darker(), vi(f("Đoán ngẫu nhiên hạng 1 trong 6 nguyên nhân (%.1f %%)", 100 * nn1)), false, NET_CHAM);
+        oChuThich(g, x0 + 420, ly + 20, CAM.darker(), vi(f("Đoán ngẫu nhiên top-3 trong 6 nguyên nhân (%.1f %%)", 100 * nn3)), false, NET_GACH_DAI);
         veHinhThoi(g, x0 + 9, ly + 40 - 4);
         g.setColor(Color.BLACK);
         g.drawString("Đoán ngẫu nhiên hạng 1 trong ứng viên của mã lỗi", x0 + 26, ly + 40);

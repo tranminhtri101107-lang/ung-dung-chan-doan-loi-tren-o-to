@@ -48,9 +48,9 @@ public class KiemThuSuyLuan {
         check("gộp luôn nhỏ hơn 1 và không nhỏ hơn mỗi thành phần", InferenceEngine.combine(0.9, 0.9) < 1 && InferenceEngine.combine(0.5, 0.2) >= 0.5);
 
         // ---- 2. Điều kiện ----
-        Set<String> dtc = Set.of("P0171");
+        Set<String> dtc = Set.of("P0562");
         Map<Integer, Double> p = Map.of(0x0C, 1200.0);
-        check("điều kiện mã lỗi đúng/sai", Condition.ofDtc("P0171").holds(dtc, p) && !Condition.ofDtc("P0300").holds(dtc, p));
+        check("điều kiện mã lỗi đúng/sai", Condition.ofDtc("P0562").holds(dtc, p) && !Condition.ofDtc("P0500").holds(dtc, p));
         check("điều kiện PID: > và <=", Condition.ofPid(0x0C, ">", 1100).holds(dtc, p) && Condition.ofPid(0x0C, "<=", 1200).holds(dtc, p)
                 && !Condition.ofPid(0x0C, "<", 1200).holds(dtc, p));
         check("PID chưa có dữ liệu thì điều kiện sai", !Condition.ofPid(0x10, "<", 99).holds(dtc, p));
@@ -76,7 +76,7 @@ public class KiemThuSuyLuan {
 
         // ---- 4. Bộ luật thật trong CSDL ----
         RuleBase base = new RuleDao(new Database()).load();
-        check("nạp đủ 17 nguyên nhân và 34 luật", base.causes().size() == 17 && base.rules().size() == 34);
+        check("nạp đủ 6 nguyên nhân và 9 luật", base.causes().size() == 6 && base.rules().size() == 9);
         check("mọi luật có ít nhất một điều kiện mã lỗi", base.rules().stream().allMatch(x -> x.conditions().stream().anyMatch(c -> c.dtc() != null)));
         check("mọi luật tham chiếu nguyên nhân có thật", base.rules().stream().allMatch(x -> base.causes().containsKey(x.causeId())));
         check("điểm tin cậy trong (0, 1)", base.rules().stream().allMatch(x -> x.confidence() > 0 && x.confidence() < 1));
@@ -84,17 +84,15 @@ public class KiemThuSuyLuan {
         check("nguyên nhân đúng của mọi kịch bản có trong CSDL", ScenarioCatalog.ALL.stream().filter(s -> s.trueCause() != null)
                 .allMatch(s -> base.causes().values().stream().anyMatch(c -> c.name().equals(s.trueCause()))));
 
-        // Mỗi kịch bản với ảnh chụp PID điển hình: kỳ vọng hạng của nguyên nhân đúng
+        // Mỗi lỗi ở các điều kiện vận hành khác nhau: ảnh chụp PID điển hình, kỳ vọng hạng của nguyên nhân đúng
         Object[][] cases = {
-                // id, DTC, ảnh chụp PID, hạng kỳ vọng
-                { 1, Set.of("P0171"), pids(6, 1250, 0, 87, 25, 2.9, 13.8), 1 },
-                { 2, Set.of("P0171"), pids(6, 950, 0, 87, 25, 1.4, 13.8), 1 },
-                { 3, Set.of("P0171"), pids(30, 2100, 45, 87, 25, 7.0, 13.8), 3 },
-                { 4, Set.of("P0300", "P0301"), pids(20, 1900, 25, 87, 25, 6.5, 13.8), 1 },
-                { 5, Set.of("P0217"), pids(6, 950, 0, 110, 25, 2.8, 13.8), 1 },
-                { 6, Set.of("P0117"), pids(10, 1000, 0, 215, 25, 2.8, 13.8), 1 },
-                { 7, Set.of("P0500"), pids(60, 3600, 0, 87, 25, 20, 13.8), 1 },
-                { 8, Set.of("P0562"), pids(35, 2600, 70, 87, 25, 12, 11.2), 1 },
+                // id, DTC, ảnh chụp PID (ga, vòng tua, tốc độ, nước, khí nạp, MAF, điện áp), hạng kỳ vọng, điều kiện
+                { 1, Set.of("P0217"), pids(8, 940, 0, 112, 25, 2.8, 13.5), 1, "cầm chừng, nước 112 °C" },
+                { 1, Set.of("P0217"), pids(60, 3800, 120, 94, 25, 24, 14.0), 2, "đang chạy nhanh, nước đã nguội (mã cũ còn lưu)" },
+                { 2, Set.of("P0500"), pids(60, 3800, 0, 94, 25, 24, 14.0), 1, "ga 60 %, tốc độ đọc 0" },
+                { 2, Set.of("P0500"), pids(30, 2100, 0, 94, 25, 8, 13.8), 1, "ga 30 % (chỉ luật theo mã lỗi khớp)" },
+                { 3, Set.of("P0562"), pids(8, 940, 0, 94, 25, 2.8, 11.6), 2, "cầm chừng: chưa phân biệt được với ắc quy" },
+                { 3, Set.of("P0562"), pids(30, 2100, 48, 94, 25, 8, 11.6), 1, "ga 30 %, vòng tua > 1500 mà điện áp thấp" },
         };
         for (Object[] c : cases) {
             ScenarioCatalog.Scenario s = ScenarioCatalog.ALL.get((Integer) c[0]);
@@ -103,23 +101,15 @@ public class KiemThuSuyLuan {
             int rank = rankOf(res, s.trueCause());
             StringBuilder top = new StringBuilder();
             for (int i = 0; i < Math.min(3, res.size()); i++) top.append(String.format("%s=%.3f; ", res.get(i).cause().name(), res.get(i).confidence()));
-            check("kịch bản " + s.label() + ": nguyên nhân đúng hạng " + rank + " (kỳ vọng " + c[3] + ")  [" + top + "]", rank == (Integer) c[3]);
+            check("kịch bản " + s.label() + ", " + c[4] + ": nguyên nhân đúng hạng " + rank + " (kỳ vọng " + c[3] + ")  [" + top + "]", rank == (Integer) c[3]);
         }
         check("xe khỏe (không DTC) không bị kết luận", eng.diagnose(Set.of(), pids(30, 2000, 40, 88, 25, 6, 13.8)).isEmpty());
-
-        // Các mã còn lại trong danh mục, không có kịch bản: kiểm tra riêng
-        check("P0118 + nhiệt độ nước -40 -> cảm biến nhiệt độ nước hạng 1, 0,9325",
-                near(eng.diagnose(Set.of("P0118"), pids(10, 900, 0, -40, 25, 2.6, 13.8)).get(0).confidence(), 0.9325));
-        check("P0113 + khí nạp -40 -> cảm biến nhiệt độ khí nạp hạng 1",
-                eng.diagnose(Set.of("P0113"), pids(10, 900, 0, 88, -40, 2.6, 13.8)).get(0).cause().name().startsWith("Cảm biến nhiệt độ khí nạp"));
-        check("P0335 + vòng tua 0 -> cảm biến trục khuỷu, 0,94",
-                near(eng.diagnose(Set.of("P0335"), pids(10, 0, 0, 88, 25, 2.6, 13.8)).get(0).confidence(), 0.94));
-        check("P0420 -> bộ xúc tác hạng 1, O2 sau hạng 2",
-                eng.diagnose(Set.of("P0420"), pids(10, 900, 0, 88, 25, 2.6, 13.8)).get(0).cause().name().equals("Bộ xúc tác xuống cấp"));
-        check("P0172 -> kim phun rò hạng 1",
-                eng.diagnose(Set.of("P0172"), pids(10, 900, 0, 88, 25, 2.6, 13.8)).get(0).cause().name().equals("Kim phun rò rỉ hoặc bẩn"));
-        check("P0171 khi ECU chưa trả PID nào vẫn xếp theo mã lỗi (rò chân không hạng 1)",
-                eng.diagnose(Set.of("P0171"), Map.of()).get(0).cause().name().startsWith("Rò rỉ chân không"));
+        check("P0500 ga 60 %: hai luật gộp 0,60 và 0,85 thành 0,94",
+                near(eng.diagnose(Set.of("P0500"), pids(60, 3800, 0, 94, 25, 24, 14.0)).get(0).confidence(), 0.94));
+        check("P0217 khi ECU chưa trả PID nào vẫn xếp theo mã lỗi (thiếu nước làm mát hạng 1)",
+                eng.diagnose(Set.of("P0217"), Map.of()).get(0).cause().name().startsWith("Thiếu nước làm mát"));
+        check("mã chỉ có trong danh mục tra cứu (P0171), không có luật: không kết luận",
+                eng.diagnose(Set.of("P0171"), pids(8, 940, 0, 94, 25, 2.8, 13.5)).isEmpty());
 
         System.out.println(fail == 0 ? "TAT CA DAT" : ("CO " + fail + " LOI"));
         System.exit(fail == 0 ? 0 : 1);

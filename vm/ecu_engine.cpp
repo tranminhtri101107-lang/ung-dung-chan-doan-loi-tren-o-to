@@ -1,16 +1,15 @@
 // ecu_engine.cpp - ECU giả lập (động cơ) trả lời yêu cầu chẩn đoán OBD-II trên SocketCAN.
 //
 // Biên dịch: g++ -std=c++17 -Wall -o ecu_engine ecu_engine.cpp
-// Chạy:      ./ecu_engine [giao_dien=vcan0] [DTC ...]
-//   ví dụ:   ./ecu_engine vcan0 P0300 P0171      (không ghi DTC thì dùng 2 mã mặc định; tối đa 2 mã)
+// Chạy:      ./ecu_engine [giao_dien=vcan0]      (khởi động ở trạng thái xe khỏe, chưa có mã lỗi)
 //
 // Hỗ trợ (chi tiết ở docs/giao-thuc/protocol.md):
 //   Mode 01 - đọc dữ liệu sống, 8 PID: 04 05 0C 0D 0F 10 11 42
 //   Mode 03 - đọc DTC, tối đa 2 DTC mỗi lần (phản hồi nằm gọn trong một khung đơn, không dùng ISO-TP)
 //   Mode 04 - xóa DTC
-//   Tiêm lỗi: khung điều khiển 0x6F0 [02 01 k] chọn kịch bản k (0 = xe khỏe, 1..8 = các kịch bản lỗi), ECU xác nhận ở 0x6F8
+//   Tiêm lỗi: khung điều khiển 0x6F0 [02 01 k] chọn kịch bản k (0 = xe khỏe, 1..3 = các lỗi), ECU xác nhận ở 0x6F8
 //   Bàn đạp ga: khung điều khiển 0x6F0 [02 02 t] đặt bướm ga t % (0..100), t = FF trả về tự động; xác nhận ở 0x6F8
-//   Bộ giám sát: P0500, P0217, P0562 chỉ được ghi khi điều kiện vận hành thỏa mãn đủ lâu (như ECU thật)
+//   Bộ giám sát: P0217, P0500, P0562 chỉ được ghi khi điều kiện vận hành thỏa mãn đủ lâu (như ECU thật)
 // Công thức mã hóa PID lấy từ docs/du-lieu/BANG-DTC-PID.xlsx (đang ở trạng thái "cần xác minh" với SAE J1979).
 
 #include <algorithm>
@@ -53,16 +52,11 @@ void on_signal(int) { g_stop = 1; }
 using Clock = std::chrono::steady_clock;
 
 // ---------- Kịch bản lỗi (tiêm lỗi) ----------
-// Mỗi kịch bản gồm tối đa 2 DTC ghi sẵn và các hỏng hóc làm lệch dữ liệu sống so với xe khỏe.
-// Kịch bản 5, 7, 8 không ghi sẵn DTC: hỏng hóc nằm trong mô hình vật lý, DTC do bộ giám sát ghi khi đủ điều kiện.
-// Kịch bản 0 là xe khỏe. Nguyên nhân đúng của từng kịch bản (nhãn chuẩn) nằm ở docs/giao-thuc/KICH-BAN.md.
-constexpr double NO_VALUE = -1e9;  // "không ghi đè"
-
+// Mỗi kịch bản là một hỏng hóc nằm trong mô hình vật lý; ECU không ghi sẵn mã lỗi mà để bộ giám sát
+// tự ghi khi điều kiện vận hành phù hợp kéo dài đủ lâu. Kịch bản 0 là xe khỏe.
+// Nguyên nhân đúng của từng kịch bản (nhãn chuẩn) nằm ở docs/giao-thuc/KICH-BAN.md.
 struct Fault {
     double thr_lo = 5, thr_hi = 60;   // khoảng bướm ga khi tự động: cầm chừng 5-9, có tải 20-70
-    double rpm_add = 0;               // cộng thêm vào vòng tua đích
-    double maf_mul = 1;               // nhân lưu lượng khí MAF
-    double coolant_fixed = NO_VALUE;  // ghi đè nhiệt độ nước (cảm biến hỏng)
     bool fan_dead = false;            // quạt làm mát không chạy
     bool vss_dead = false;            // mất tín hiệu cảm biến tốc độ xe (đọc luôn 0)
     bool alt_dead = false;            // máy phát không sạc, ắc quy xả dần
@@ -70,29 +64,19 @@ struct Fault {
 
 struct Scenario {
     const char* name;
-    std::vector<std::string> dtcs;
     Fault fault;
 };
 
 const std::vector<Scenario>& scenarios() {
     static const std::vector<Scenario> list = [] {
         std::vector<Scenario> v;
-        v.push_back({"Xe khoe", {}, Fault{}});
-        Fault f1; f1.thr_lo = 5; f1.thr_hi = 9; f1.rpm_add = 500;
-        v.push_back({"Ro ri chan khong", {"P0171"}, f1});
-        Fault f2; f2.thr_lo = 5; f2.thr_hi = 9; f2.maf_mul = 0.55;
-        v.push_back({"Cam bien MAF ban", {"P0171"}, f2});
-        Fault f3; f3.thr_lo = 20; f3.thr_hi = 50;
-        v.push_back({"Bom xang yeu", {"P0171"}, f3});
-        v.push_back({"Bugi mon", {"P0300", "P0301"}, Fault{}});
-        Fault f5; f5.thr_lo = 5; f5.thr_hi = 9; f5.fan_dead = true;
-        v.push_back({"Quat lam mat hong", {}, f5});              // P0217 do bộ giám sát ghi
-        Fault f6; f6.coolant_fixed = 215;
-        v.push_back({"Cam bien nhiet do nuoc ngan mach", {"P0117"}, f6});
-        Fault f7; f7.thr_lo = 45; f7.thr_hi = 70; f7.vss_dead = true;
-        v.push_back({"Mat tin hieu toc do xe", {}, f7});         // P0500 do bộ giám sát ghi
-        Fault f8; f8.thr_lo = 22; f8.thr_hi = 50; f8.alt_dead = true;
-        v.push_back({"May phat hong", {}, f8});                  // P0562 do bộ giám sát ghi
+        v.push_back({"Xe khoe", Fault{}});
+        Fault f1; f1.thr_lo = 5; f1.thr_hi = 9; f1.fan_dead = true;    // cầm chừng: nước nóng dần -> P0217
+        v.push_back({"Quat lam mat hong", f1});
+        Fault f2; f2.thr_lo = 45; f2.thr_hi = 70; f2.vss_dead = true;  // đang chạy mà tốc độ đọc 0 -> P0500
+        v.push_back({"Mat tin hieu toc do xe", f2});
+        Fault f3; f3.thr_lo = 22; f3.thr_hi = 50; f3.alt_dead = true;  // máy phát không sạc -> P0562
+        v.push_back({"May phat hong", f3});
         return v;
     }();
     return list;
@@ -137,14 +121,14 @@ struct Sim {
             throttle = clamp(throttle + noise(sd), fault.thr_lo, fault.thr_hi);
         }
         // Cầm chừng (bướm ga 5%) quanh 750 vòng/phút, mỗi 1% bướm ga thêm khoảng 55 vòng/phút
-        double target_rpm = 750 + 55 * std::max(0.0, throttle - 5) + fault.rpm_add;
+        double target_rpm = 750 + 55 * std::max(0.0, throttle - 5);
         rpm = clamp(rpm + (target_rpm - rpm) * 0.25 + noise(40), 600, 6500);
         // Bướm ga dưới 10% là chưa chạy, trên đó tốc độ thật tăng dần
         double target_speed = std::max(0.0, throttle - 10) * 2.4;
         true_speed = clamp(true_speed + (target_speed - true_speed) * 0.08, 0, 220);
         load = clamp(15 + throttle * 0.8 + noise(1), 0, 100);
         iat = clamp(iat + noise(0.1), 20, 60);
-        maf = clamp((2 + rpm / 1000.0 * throttle / 10.0 + noise(0.2)) * fault.maf_mul, 0, 655);
+        maf = clamp(2 + rpm / 1000.0 * throttle / 10.0 + noise(0.2), 0, 655);
 
         // Nhiệt độ nước: nhiệt sinh ra theo tải, mất đi qua két nước (van hằng nhiệt mở trên 85 °C).
         // Két được làm mát bởi quạt (bật từ 98 °C, tắt dưới 93 °C) và gió lùa khi xe chạy.
@@ -165,8 +149,8 @@ struct Sim {
             voltage = 13.5 + 0.5 * clamp((rpm - 800) / 2000, 0, 1) + noise(0.05);
         }
 
-        // Giá trị cảm biến đọc được (cảm biến hỏng thì khác giá trị thật)
-        coolant = fault.coolant_fixed != NO_VALUE ? fault.coolant_fixed : coolant_state;
+        // Giá trị cảm biến đọc được (cảm biến tốc độ hỏng thì khác giá trị thật)
+        coolant = coolant_state;
         speed = fault.vss_dead ? 0 : true_speed;
     }
 
@@ -177,8 +161,8 @@ struct Sim {
         // P0500: động cơ đang kéo xe (vòng tua > 1500, ga > 25 %) mà tốc độ đọc vẫn 0 suốt 3 s.
         // Xe đứng yên thì tốc độ 0 là bình thường, nên không thể phát hiện.
         hold(t_vss, rpm > 1500 && throttle > 25 && speed < 1, 3.0, "P0500", out);
-        // P0217: nước làm mát từ 110 °C suốt 2 s. Tắt khi cảm biến nhiệt độ đã hỏng (đã có P0117).
-        hold(t_hot, fault.coolant_fixed == NO_VALUE && coolant >= 110, 2.0, "P0217", out);
+        // P0217: nước làm mát từ 110 °C suốt 2 s
+        hold(t_hot, coolant >= 110, 2.0, "P0217", out);
         // P0562: động cơ đang nổ mà điện áp dưới 12,0 V suốt 3 s
         hold(t_lowv, rpm > 500 && voltage < 12.0, 3.0, "P0562", out);
         return out;
@@ -302,18 +286,13 @@ void send_frame(int s, canid_t id, const std::vector<uint8_t>& bytes) {
     print_frame("TX", fr);
 }
 
-// ---------- Áp dụng một kịch bản lỗi: đặt lại danh sách DTC và độ lệch dữ liệu sống ----------
+// ---------- Áp dụng một kịch bản: xóa mã lỗi đang lưu, đặt hỏng hóc mới cho mô hình ----------
 bool apply_scenario(size_t k, Sim& sim, std::vector<std::array<uint8_t, 2>>& dtcs) {
     if (k >= scenarios().size()) return false;
     const Scenario& sc = scenarios()[k];
     dtcs.clear();
-    for (const auto& code : sc.dtcs) {
-        std::array<uint8_t, 2> b{};
-        if (!encode_dtc(code, b) || dtcs.size() >= MAX_DTC) return false;
-        dtcs.push_back(b);
-    }
     sim.set_fault(sc.fault);
-    std::printf("-- Kich ban %zu: %s (%zu DTC)\n", k, sc.name, dtcs.size());
+    std::printf("-- Kich ban %zu: %s\n", k, sc.name);
     std::fflush(stdout);
     return true;
 }
@@ -383,30 +362,14 @@ void handle_request(int s, const struct can_frame& fr, Sim& sim, std::vector<std
 int main(int argc, char** argv) {
     const char* ifname = argc > 1 ? argv[1] : "vcan0";
 
-    std::vector<std::array<uint8_t, 2>> dtcs;
-    std::vector<std::string> codes;
-    for (int i = 2; i < argc; i++) codes.push_back(argv[i]);
-    if (codes.empty()) codes = {"P0300", "P0171"};
-    for (const auto& c : codes) {
-        std::array<uint8_t, 2> b{};
-        if (!encode_dtc(c, b)) {
-            std::fprintf(stderr, "DTC không hợp lệ: %s\n", c.c_str());
-            return 1;
-        }
-        dtcs.push_back(b);
-    }
-
-    if (dtcs.size() > MAX_DTC) {
-        std::fprintf(stderr, "Tối đa %zu DTC mỗi lần đọc (không dùng ISO-TP), đã nhập %zu mã\n", MAX_DTC, dtcs.size());
-        return 1;
-    }
+    std::vector<std::array<uint8_t, 2>> dtcs;  // mã lỗi đang lưu (do bộ giám sát ghi)
 
     int s = open_can(ifname);
     if (s < 0) return 1;
     std::signal(SIGINT, on_signal);
     std::signal(SIGTERM, on_signal);
 
-    std::printf("ECU giả lập chạy trên %s, %zu DTC. Nhấn Ctrl+C để dừng.\n", ifname, dtcs.size());
+    std::printf("ECU giả lập chạy trên %s, xe khỏe. Nhấn Ctrl+C để dừng.\n", ifname);
     Sim sim;
     auto next_step = Clock::now();
 

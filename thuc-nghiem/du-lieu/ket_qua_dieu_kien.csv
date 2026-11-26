@@ -1,91 +1,91 @@
 run,scenario_id,scenario,true_cause,throttle_set,detected,detect_ms,dtcs,top1,top1_score,rank_true,top1_ok,thr,rpm,speed,coolant,volt
-1,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",30,0,,"","",,0,0,30.1961,2184.7500,48.0000,98.0000,13.9000
-2,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",60,1,3023.4878,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.9400,1,1,60.0000,3792.7500,0.0000,92.0000,13.9720
-3,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",8,0,,"","",,0,0,7.8431,846.5000,0.0000,93.0000,13.3970
-4,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",60,0,,"","",,0,0,60.0000,3797.2500,119.0000,93.0000,13.9880
-5,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",30,0,,"","",,0,0,29.8039,1997.7500,48.0000,98.0000,13.8270
-6,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",30,1,3003.7740,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.6000,1,1,29.8039,2151.7500,0.0000,93.0000,13.8220
-7,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",8,1,22057.8955,"P0217","Quạt làm mát không hoạt động",0.7200,1,1,8.6275,918.2500,0.0000,111.0000,13.5320
-8,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",30,1,15540.5292,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,29.4118,2036.5000,48.0000,97.0000,11.8560
-9,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",30,1,15586.4226,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,30.1961,2146.5000,48.0000,96.0000,11.8010
-10,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",8,0,,"","",,0,0,8.2353,922.5000,0.0000,94.0000,13.6130
-11,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",60,0,,"","",,0,0,60.3922,3794.2500,120.0000,93.0000,13.9460
-12,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",8,0,,"","",,0,0,8.2353,896.7500,0.0000,97.0000,13.5180
-13,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",30,1,3016.7951,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.6000,1,1,30.1961,2196.5000,0.0000,93.0000,13.7970
-14,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",60,1,15773.4774,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,59.6078,3845.7500,120.0000,93.0000,11.8100
-15,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",8,0,,"","",,0,0,8.2353,780.0000,0.0000,94.0000,13.5290
-16,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",60,1,3022.4217,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.9400,1,1,60.3922,3872.7500,0.0000,92.0000,13.9600
-17,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",30,0,,"","",,0,0,30.5882,2092.5000,48.0000,98.0000,13.7220
-18,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",60,1,3520.9577,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.9400,1,1,60.0000,3733.5000,0.0000,92.0000,14.0660
-19,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",8,1,23439.5568,"P0217","Quạt làm mát không hoạt động",0.7200,1,1,8.2353,963.2500,0.0000,111.0000,13.5540
-20,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",60,1,3024.7384,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.9400,1,1,60.3922,3850.5000,0.0000,92.0000,13.9920
-21,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",60,1,3026.8030,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.9400,1,1,59.6078,3757.0000,0.0000,92.0000,13.9780
-22,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",8,1,24426.2710,"P0217","Quạt làm mát không hoạt động",0.7200,1,1,7.8431,902.7500,0.0000,112.0000,13.5350
-23,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",30,1,15779.9575,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,29.0196,2068.7500,47.0000,98.0000,11.8350
-24,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",30,1,15315.2657,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,30.5882,2064.7500,48.0000,98.0000,11.9040
-25,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",30,1,16284.7399,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,30.1961,2181.7500,48.0000,96.0000,11.8370
-26,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",60,1,15756.7756,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,60.7843,3793.0000,121.0000,93.0000,11.8200
-27,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",8,1,15820.5141,"P0562","Ắc quy yếu hoặc đầu cực, dây mát kém",0.4500,2,0,8.2353,970.7500,0.0000,94.0000,11.7970
-28,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",8,1,22898.5322,"P0217","Quạt làm mát không hoạt động",0.7200,1,1,8.6275,937.0000,0.0000,111.0000,13.4890
-29,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",8,1,16340.4036,"P0562","Ắc quy yếu hoặc đầu cực, dây mát kém",0.4500,2,0,8.2353,875.5000,0.0000,95.0000,11.8490
-30,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",8,1,23475.1561,"P0217","Quạt làm mát không hoạt động",0.7200,1,1,9.4118,957.5000,0.0000,111.0000,13.4930
-31,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",60,1,3016.2485,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.9400,1,1,60.3922,3748.2500,0.0000,93.0000,14.0040
-32,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",8,1,15755.2197,"P0562","Ắc quy yếu hoặc đầu cực, dây mát kém",0.4500,2,0,8.2353,858.5000,0.0000,94.0000,11.8210
-33,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",60,1,3009.4451,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.9400,1,1,60.7843,3782.2500,0.0000,92.0000,13.9520
-34,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",30,1,16353.0473,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,30.5882,2135.2500,48.0000,98.0000,11.8580
-35,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",30,1,16260.5591,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,30.1961,2066.0000,49.0000,97.0000,11.7940
-36,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",60,1,16322.9516,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,60.3922,3712.2500,120.0000,93.0000,11.8090
-37,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",30,1,3024.1552,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.6000,1,1,29.8039,2123.5000,0.0000,92.0000,13.7900
-38,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",60,0,,"","",,0,0,59.6078,3744.2500,119.0000,93.0000,13.9990
-39,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",30,1,3021.0259,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.6000,1,1,29.4118,2038.5000,0.0000,93.0000,13.8660
-40,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",30,1,3022.0530,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.6000,1,1,31.3725,2134.5000,0.0000,93.0000,13.8980
-41,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",30,1,3024.4407,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.6000,1,1,29.8039,2288.5000,0.0000,93.0000,13.9040
-42,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",30,0,,"","",,0,0,29.8039,2230.0000,48.0000,98.0000,13.8370
-43,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",8,0,,"","",,0,0,8.6275,851.5000,0.0000,94.0000,13.5240
-44,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",8,1,16207.3879,"P0562","Ắc quy yếu hoặc đầu cực, dây mát kém",0.4500,2,0,7.8431,959.2500,0.0000,94.0000,11.7760
-45,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",8,1,16346.1902,"P0562","Ắc quy yếu hoặc đầu cực, dây mát kém",0.4500,2,0,7.4510,896.2500,0.0000,94.0000,11.7750
-46,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",8,1,16298.0074,"P0562","Ắc quy yếu hoặc đầu cực, dây mát kém",0.4500,2,0,8.6275,997.7500,0.0000,94.0000,11.7470
-47,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",8,1,24413.3643,"P0217","Quạt làm mát không hoạt động",0.7200,1,1,8.6275,856.5000,0.0000,112.0000,13.5010
-48,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",60,1,3022.7432,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.9400,1,1,60.0000,3799.2500,0.0000,92.0000,13.9890
-49,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",8,1,15830.5260,"P0562","Ắc quy yếu hoặc đầu cực, dây mát kém",0.4500,2,0,7.4510,1000.5000,0.0000,94.0000,11.8100
-50,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",60,1,16718.7943,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,60.0000,3742.2500,120.0000,94.0000,11.7650
-51,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",8,0,,"","",,0,0,8.6275,844.5000,0.0000,93.0000,13.4590
-52,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",30,1,3013.7118,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.6000,1,1,29.8039,2148.7500,0.0000,93.0000,13.7780
-53,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",30,1,16270.4185,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,30.1961,1976.0000,48.0000,97.0000,11.7800
-54,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",60,1,16349.8182,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,60.3922,3775.7500,120.0000,93.0000,11.7440
-55,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",60,1,16243.1700,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,60.7843,3777.0000,120.0000,93.0000,11.8130
-56,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",30,0,,"","",,0,0,30.1961,2122.7500,49.0000,98.0000,13.8620
-57,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",30,0,,"","",,0,0,30.1961,2098.7500,48.0000,98.0000,13.9080
-58,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",60,1,15296.9152,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,59.6078,3755.5000,120.0000,93.0000,11.8530
-59,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",8,0,,"","",,0,0,8.2353,955.0000,0.0000,93.0000,13.5090
-60,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",30,0,,"","",,0,0,30.1961,2130.2500,48.0000,98.0000,13.8080
-61,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",30,0,,"","",,0,0,29.8039,2121.2500,48.0000,99.0000,13.8290
-62,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",60,1,3017.6719,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.9400,1,1,60.0000,3774.5000,0.0000,92.0000,14.0570
-63,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",8,0,,"","",,0,0,7.4510,887.7500,0.0000,96.0000,13.5940
-64,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",60,0,,"","",,0,0,59.6078,3688.0000,119.0000,94.0000,14.0270
-65,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",60,0,,"","",,0,0,60.3922,3826.7500,120.0000,93.0000,14.0680
-66,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",60,0,,"","",,0,0,59.2157,3864.7500,120.0000,93.0000,13.9750
-67,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",60,0,,"","",,0,0,60.0000,3812.0000,120.0000,93.0000,13.9520
-68,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",8,1,23430.5724,"P0217","Quạt làm mát không hoạt động",0.7200,1,1,7.8431,796.7500,0.0000,111.0000,13.4780
-69,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",60,0,,"","",,0,0,59.2157,3808.5000,120.0000,93.0000,13.9810
-70,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",30,1,3017.9116,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.6000,1,1,30.5882,2139.2500,0.0000,93.0000,13.8620
-71,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",30,1,16328.8022,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,30.5882,2177.0000,49.0000,98.0000,11.8600
-72,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",60,1,3027.7823,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.9400,1,1,59.6078,3678.7500,0.0000,92.0000,13.9530
-73,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",30,1,3027.3520,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.6000,1,1,30.1961,2110.2500,0.0000,93.0000,13.9410
-74,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",8,0,,"","",,0,0,7.4510,1040.5000,0.0000,94.0000,13.4610
-75,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",8,0,,"","",,0,0,7.4510,1038.2500,0.0000,93.0000,13.5320
-76,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",8,1,15789.5362,"P0562","Ắc quy yếu hoặc đầu cực, dây mát kém",0.4500,2,0,7.4510,929.5000,0.0000,94.0000,11.7730
-77,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",8,1,23488.3241,"P0217","Quạt làm mát không hoạt động",0.7200,1,1,7.8431,871.5000,0.0000,111.0000,13.5560
-78,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",60,1,15246.7394,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,60.3922,3899.7500,120.0000,93.0000,11.8200
-79,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",30,0,,"","",,0,0,30.5882,2153.7500,48.0000,98.0000,13.8260
-80,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",8,1,15227.2258,"P0562","Ắc quy yếu hoặc đầu cực, dây mát kém",0.4500,2,0,7.8431,1063.5000,0.0000,95.0000,11.8720
-81,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",8,1,24462.1624,"P0217","Quạt làm mát không hoạt động",0.7200,1,1,8.6275,881.5000,0.0000,112.0000,13.5220
-82,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",60,1,16733.3524,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,59.6078,3716.7500,119.0000,93.0000,11.8450
-83,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",60,0,,"","",,0,0,60.0000,3832.5000,119.0000,93.0000,13.9910
-84,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",60,0,,"","",,0,0,60.0000,3863.2500,120.0000,93.0000,14.0310
-85,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",8,1,15840.0120,"P0562","Ắc quy yếu hoặc đầu cực, dây mát kém",0.4500,2,0,7.8431,930.0000,0.0000,94.0000,11.7910
-86,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",30,0,,"","",,0,0,30.1961,2148.5000,49.0000,98.0000,13.9640
-87,7,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",30,1,3013.7532,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.6000,1,1,29.8039,2148.7500,0.0000,92.0000,13.7780
-88,5,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",8,1,22897.2662,"P0217","Quạt làm mát không hoạt động",0.7200,1,1,8.6275,931.2500,0.0000,111.0000,13.4700
-89,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",30,1,15295.0313,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,30.1961,2023.7500,48.0000,98.0000,11.8350
-90,8,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",60,1,15837.0794,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,59.6078,3685.0000,120.0000,93.0000,11.8500
+1,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",30,0,,"","",,0,0,30.1961,2107.0000,48.0000,98.0000,13.8390
+2,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",60,1,3015.4327,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.9400,1,1,60.0000,3711.7500,0.0000,92.0000,14.0450
+3,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",8,0,,"","",,0,0,8.2353,927.2500,0.0000,93.0000,13.5170
+4,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",60,0,,"","",,0,0,60.0000,3686.2500,119.0000,93.0000,14.0070
+5,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",30,0,,"","",,0,0,29.8039,2090.0000,48.0000,98.0000,13.8630
+6,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",30,1,3013.1273,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.6000,1,1,30.1961,2136.7500,0.0000,93.0000,13.8570
+7,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",8,1,22914.2277,"P0217","Quạt làm mát không hoạt động",0.7200,1,1,8.2353,990.5000,0.0000,111.0000,13.4990
+8,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",30,1,16279.7361,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,30.1961,2014.2500,48.0000,98.0000,11.7740
+9,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",30,1,15778.4073,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,29.8039,2133.5000,47.0000,98.0000,11.8220
+10,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",8,0,,"","",,0,0,8.2353,944.0000,0.0000,93.0000,13.4680
+11,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",60,0,,"","",,0,0,60.3922,3732.7500,119.0000,93.0000,13.9890
+12,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",8,0,,"","",,0,0,8.2353,1035.0000,0.0000,96.0000,13.5210
+13,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",30,1,3016.3199,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.6000,1,1,30.1961,2081.0000,0.0000,93.0000,13.7980
+14,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",60,1,15816.7694,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,60.3922,3743.2500,120.0000,93.0000,11.8690
+15,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",8,0,,"","",,0,0,8.6275,947.7500,0.0000,93.0000,13.5010
+16,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",60,1,3024.2794,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.9400,1,1,59.6078,3630.5000,0.0000,92.0000,14.0310
+17,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",30,0,,"","",,0,0,30.1961,2059.5000,48.0000,98.0000,13.8680
+18,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",60,1,3025.5298,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.9400,1,1,60.0000,3882.7500,0.0000,92.0000,14.1190
+19,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",8,1,23013.4474,"P0217","Quạt làm mát không hoạt động",0.7200,1,1,7.8431,876.7500,0.0000,111.0000,13.4540
+20,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",60,1,3024.0404,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.9400,1,1,59.6078,3783.7500,0.0000,92.0000,14.0110
+21,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",60,1,3025.6074,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.9400,1,1,59.6078,3903.2500,0.0000,92.0000,13.9930
+22,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",8,1,21442.5006,"P0217","Quạt làm mát không hoạt động",0.7200,1,1,7.8431,940.2500,0.0000,111.0000,13.4950
+23,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",30,1,16338.8599,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,30.5882,2149.7500,48.0000,97.0000,11.8180
+24,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",30,1,15840.6788,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,29.8039,2076.7500,48.0000,97.0000,11.8430
+25,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",30,1,16313.2243,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,30.5882,2084.7500,49.0000,97.0000,11.8000
+26,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",60,1,15819.8213,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,60.0000,3831.5000,120.0000,93.0000,11.8610
+27,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",8,1,15327.6698,"P0562","Ắc quy yếu hoặc đầu cực, dây mát kém",0.4500,2,0,8.2353,854.7500,0.0000,95.0000,11.8200
+28,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",8,1,24044.2681,"P0217","Quạt làm mát không hoạt động",0.7200,1,1,7.8431,890.0000,0.0000,111.0000,13.5830
+29,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",8,1,15837.0118,"P0562","Ắc quy yếu hoặc đầu cực, dây mát kém",0.4500,2,0,7.4510,999.2500,0.0000,94.0000,11.8400
+30,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",8,1,23493.4508,"P0217","Quạt làm mát không hoạt động",0.7200,1,1,8.2353,869.2500,0.0000,111.0000,13.5090
+31,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",60,1,3020.2699,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.9400,1,1,59.2157,3742.7500,0.0000,92.0000,14.0270
+32,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",8,1,15840.7168,"P0562","Ắc quy yếu hoặc đầu cực, dây mát kém",0.4500,2,0,8.2353,1031.2500,0.0000,94.0000,11.8400
+33,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",60,1,3017.4807,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.9400,1,1,60.7843,3710.2500,0.0000,92.0000,13.9840
+34,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",30,1,15301.7166,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,29.4118,2235.7500,47.0000,97.0000,11.8610
+35,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",30,1,16325.7212,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,29.8039,2113.7500,48.0000,98.0000,11.7800
+36,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",60,1,15833.2867,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,60.0000,3793.5000,119.0000,93.0000,11.8560
+37,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",30,1,3021.1004,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.6000,1,1,30.5882,2183.0000,0.0000,93.0000,13.8460
+38,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",60,0,,"","",,0,0,60.3922,3820.7500,120.0000,93.0000,13.9620
+39,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",30,1,3019.2261,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.6000,1,1,29.8039,2093.7500,0.0000,93.0000,13.8870
+40,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",30,1,3032.0990,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.6000,1,1,30.1961,2185.5000,0.0000,93.0000,13.9130
+41,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",30,1,3017.7716,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.6000,1,1,29.8039,2158.7500,0.0000,93.0000,13.7880
+42,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",30,0,,"","",,0,0,30.5882,2085.0000,48.0000,98.0000,13.8390
+43,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",8,0,,"","",,0,0,7.4510,892.5000,0.0000,94.0000,13.4070
+44,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",8,1,15837.2099,"P0562","Ắc quy yếu hoặc đầu cực, dây mát kém",0.4500,2,0,8.2353,953.0000,0.0000,94.0000,11.8420
+45,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",8,1,16351.6883,"P0562","Ắc quy yếu hoặc đầu cực, dây mát kém",0.4500,2,0,7.4510,783.2500,0.0000,94.0000,11.8110
+46,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",8,1,15854.2409,"P0562","Ắc quy yếu hoặc đầu cực, dây mát kém",0.4500,2,0,7.8431,927.7500,0.0000,94.0000,11.8080
+47,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",8,1,24974.7804,"P0217","Quạt làm mát không hoạt động",0.7200,1,1,7.8431,816.7500,0.0000,111.0000,13.4220
+48,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",60,1,3028.1365,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.9400,1,1,60.0000,3723.7500,0.0000,92.0000,14.0100
+49,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",8,1,15277.9144,"P0562","Ắc quy yếu hoặc đầu cực, dây mát kém",0.4500,2,0,7.8431,977.5000,0.0000,94.0000,11.8500
+50,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",60,1,15691.9308,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,60.0000,3784.2500,120.0000,94.0000,11.8230
+51,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",8,0,,"","",,0,0,7.4510,738.5000,0.0000,94.0000,13.4400
+52,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",30,1,3017.1765,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.6000,1,1,29.8039,2139.2500,0.0000,93.0000,13.7770
+53,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",30,1,15302.7017,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,29.0196,2101.5000,47.0000,98.0000,11.8410
+54,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",60,1,15806.1141,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,59.6078,3650.0000,119.0000,93.0000,11.8350
+55,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",60,1,15280.1853,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,59.2157,3740.5000,120.0000,93.0000,11.8900
+56,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",30,0,,"","",,0,0,29.4118,2053.0000,48.0000,98.0000,13.8130
+57,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",30,0,,"","",,0,0,29.4118,2190.0000,49.0000,98.0000,13.8080
+58,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",60,1,15295.0158,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,59.6078,3774.2500,119.0000,93.0000,11.8460
+59,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",8,0,,"","",,0,0,8.2353,900.0000,0.0000,94.0000,13.4970
+60,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",30,0,,"","",,0,0,30.1961,2026.0000,48.0000,98.0000,13.8970
+61,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",30,0,,"","",,0,0,29.8039,2116.2500,48.0000,98.0000,13.7740
+62,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",60,1,3023.1289,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.9400,1,1,59.6078,3778.0000,0.0000,92.0000,14.0530
+63,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",8,0,,"","",,0,0,8.6275,986.7500,0.0000,93.0000,13.5510
+64,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",60,0,,"","",,0,0,60.3922,3764.5000,120.0000,94.0000,14.0110
+65,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",60,0,,"","",,0,0,60.3922,3629.2500,120.0000,94.0000,14.0090
+66,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",60,0,,"","",,0,0,60.7843,3809.0000,120.0000,93.0000,14.0450
+67,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",60,0,,"","",,0,0,60.3922,3847.5000,120.0000,93.0000,13.9380
+68,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",8,1,22476.6343,"P0217","Quạt làm mát không hoạt động",0.7200,1,1,9.0196,942.7500,0.0000,111.0000,13.4840
+69,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",60,0,,"","",,0,0,59.6078,3666.2500,120.0000,93.0000,14.0040
+70,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",30,1,3019.1500,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.6000,1,1,30.1961,2013.7500,0.0000,93.0000,13.7460
+71,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",30,1,15335.1239,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,29.4118,2009.2500,48.0000,97.0000,11.8790
+72,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",60,1,3021.1088,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.9400,1,1,59.2157,3698.7500,0.0000,92.0000,13.9510
+73,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",30,1,3015.9430,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.6000,1,1,30.1961,2176.5000,0.0000,93.0000,13.8870
+74,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",8,0,,"","",,0,0,8.2353,1021.0000,0.0000,93.0000,13.5850
+75,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",8,0,,"","",,0,0,7.8431,895.2500,0.0000,93.0000,13.4930
+76,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",8,1,15802.5585,"P0562","Ắc quy yếu hoặc đầu cực, dây mát kém",0.4500,2,0,7.8431,904.0000,0.0000,94.0000,11.8160
+77,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",8,1,22503.3073,"P0217","Quạt làm mát không hoạt động",0.7200,1,1,8.6275,912.2500,0.0000,111.0000,13.4970
+78,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",60,1,15806.6269,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,60.7843,3794.7500,121.0000,93.0000,11.8170
+79,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",30,0,,"","",,0,0,29.8039,2049.2500,48.0000,98.0000,13.7960
+80,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",8,1,15851.1867,"P0562","Ắc quy yếu hoặc đầu cực, dây mát kém",0.4500,2,0,7.8431,892.0000,0.0000,94.0000,11.8100
+81,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",8,1,23528.1467,"P0217","Quạt làm mát không hoạt động",0.7200,1,1,7.8431,946.0000,0.0000,111.0000,13.5960
+82,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",60,1,15852.3396,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,60.0000,3798.2500,120.0000,93.0000,11.8330
+83,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",60,0,,"","",,0,0,60.3922,3803.2500,120.0000,93.0000,13.9880
+84,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",60,0,,"","",,0,0,60.3922,3775.7500,119.0000,93.0000,14.0590
+85,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",8,1,15861.4486,"P0562","Ắc quy yếu hoặc đầu cực, dây mát kém",0.4500,2,0,7.4510,805.7500,0.0000,94.0000,11.7870
+86,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",30,0,,"","",,0,0,30.5882,2070.7500,49.0000,98.0000,13.8540
+87,2,"Mất tín hiệu tốc độ xe","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",30,1,3015.6441,"P0500","Mất tín hiệu tốc độ xe (cảm biến, dây dẫn hoặc liên lạc ABS)",0.6000,1,1,30.1961,2188.2500,0.0000,93.0000,13.8710
+88,1,"Quạt làm mát hỏng","Quạt làm mát không hoạt động",8,1,23506.1983,"P0217","Quạt làm mát không hoạt động",0.7200,1,1,7.8431,956.7500,0.0000,111.0000,13.5130
+89,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",30,1,16850.8475,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,29.4118,2092.5000,48.0000,98.0000,11.7400
+90,3,"Máy phát hỏng","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",60,1,15827.9043,"P0562","Hệ thống sạc hỏng (máy phát, bộ điều áp, dây đai)",0.7900,1,1,60.0000,3889.7500,120.0000,93.0000,11.7350

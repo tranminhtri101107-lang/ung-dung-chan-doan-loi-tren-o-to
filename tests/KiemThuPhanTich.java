@@ -106,7 +106,7 @@ public class KiemThuPhanTich {
 
             // 2. Chọn kịch bản không tồn tại
             e0 = errors.size();
-            javax.swing.SwingUtilities.invokeAndWait(() -> dc.injectScenario(8));  // hợp lệ, để chắc chắn ECU đang ở trạng thái đã biết
+            javax.swing.SwingUtilities.invokeAndWait(() -> dc.injectScenario(3));  // hợp lệ, để chắc chắn ECU đang ở trạng thái đã biết
             Thread.sleep(500);
             // kịch bản 99 không nằm trong ScenarioCatalog nên gọi thẳng qua nguồn dữ liệu
             boolean badRejected = false;
@@ -117,16 +117,18 @@ public class KiemThuPhanTich {
             }
             check("chọn kịch bản không có (99): bị từ chối, thông báo nêu rõ số kịch bản", badRejected);
 
-            // 3. Kịch bản 1 (rò rỉ chân không)
-            javax.swing.SwingUtilities.invokeAndWait(() -> dc.injectScenario(1));
-            Thread.sleep(3500);
-            check("chọn kịch bản 1: có thông báo", !infos.isEmpty() && infos.get(infos.size() - 1).contains("Rò rỉ chân không"));
+            // 3. Kịch bản 2 (mất tín hiệu tốc độ) khi đạp ga 60 %: ECU ghi P0500, phân tích qua controller
+            source.setThrottle(60);
+            Thread.sleep(2000);
+            javax.swing.SwingUtilities.invokeAndWait(() -> dc.injectScenario(2));
+            Thread.sleep(500);
+            check("chọn kịch bản 2: có thông báo", !infos.isEmpty() && infos.get(infos.size() - 1).contains("Mất tín hiệu tốc độ"));
+            check("kịch bản 2 khi đạp ga: ECU ghi P0500 trong 8 s", waitDtc(source, "P0500", 8000));
             int before = results.size();
-            final int[] holder = {0};
             List<Diagnosis> r1 = waitFor(results, errors, before, () -> dc.analyze());
-            check("kịch bản 1: có kết quả, nguyên nhân đúng ở hạng 1 và điểm 0,8625 (làm tròn 0,863 khi lưu)",
-                    r1 != null && !r1.isEmpty() && r1.get(0).cause().name().equals(ScenarioCatalog.ALL.get(1).trueCause())
-                            && Math.abs(r1.get(0).confidence() - 0.8625) < 1e-9);
+            check("kịch bản 2: có kết quả, nguyên nhân đúng ở hạng 1 và điểm 0,94 (gộp 0,60 và 0,85)",
+                    r1 != null && !r1.isEmpty() && r1.get(0).cause().name().equals(ScenarioCatalog.ALL.get(2).trueCause())
+                            && Math.abs(r1.get(0).confidence() - 0.94) < 1e-9);
             Thread.sleep(500);
             int s1 = count(db, "SELECT MAX(MaPhien) FROM dbo.PhienChanDoan WHERE MaXe = ?", xe);
             check("đã ghi phiên mới: 1 mã lỗi, 8 mẫu PID, đủ kết quả có thứ hạng liên tục, 1 dòng nhật ký PHAN_TICH",
@@ -145,7 +147,7 @@ public class KiemThuPhanTich {
 
             // 5. Xe khỏe
             javax.swing.SwingUtilities.invokeAndWait(() -> dc.injectScenario(0));
-            Thread.sleep(3000);
+            Thread.sleep(6000);  // đủ lâu để bộ giám sát kịp ghi nếu có lỗi (xe khỏe thì không)
             List<Diagnosis> r0 = waitFor(results, errors, 0, () -> dc.analyze());
             Thread.sleep(500);
             int s3 = count(db, "SELECT MAX(MaPhien) FROM dbo.PhienChanDoan WHERE MaXe = ?", xe);
@@ -167,14 +169,14 @@ public class KiemThuPhanTich {
             service.InferenceEngine engine = new service.InferenceEngine(new RuleDao(db).load());
             source.setThrottle(8);  // cầm chừng, xe đứng yên
             Thread.sleep(2000);
-            source.inject(7);       // mất tín hiệu tốc độ
+            source.inject(2);       // mất tín hiệu tốc độ
             check("P0500 ở cầm chừng: không phát hiện được (tốc độ 0 là bình thường)", !waitDtc(source, "P0500", 6000));
             source.setThrottle(60); // đạp ga: động cơ kéo xe mà tốc độ đọc vẫn 0
             check("P0500 khi đạp ga 60 %: ECU ghi mã lỗi trong 8 s", waitDtc(source, "P0500", 8000));
 
             source.setThrottle(8);
             Thread.sleep(2000);
-            source.inject(8);       // máy phát hỏng
+            source.inject(3);       // máy phát hỏng
             boolean p0562 = waitDtc(source, "P0562", 25000);
             String top1Idle = top1(engine, source);
             source.setThrottle(60);
@@ -184,7 +186,7 @@ public class KiemThuPhanTich {
             check("P0562 cầm chừng: vòng tua thấp nên chưa phân biệt được, ắc quy xếp hạng 1",
                     top1Idle.startsWith("Ắc quy yếu"));
             check("P0562 tăng ga trên 1500 vòng/phút mà điện áp vẫn thấp: máy phát xếp hạng 1",
-                    top1Rev.equals(ScenarioCatalog.ALL.get(8).trueCause()));
+                    top1Rev.equals(ScenarioCatalog.ALL.get(3).trueCause()));
 
             source.setThrottle(null);
             check("bàn đạp ga trở về tự động: Gateway xác nhận", true);  // setThrottle(null) ném lỗi nếu không được xác nhận

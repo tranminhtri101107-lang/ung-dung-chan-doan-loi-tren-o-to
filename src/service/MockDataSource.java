@@ -29,7 +29,7 @@ public class MockDataSource implements DataSource {
 
     private void resetDtcs() {
         stored.clear();
-        for (String code : new String[] { "P0300", "P0171", "P0420", "P0117" }) {
+        for (String code : new String[] { "P0217", "P0562" }) {
             stored.add(new Dtc(code, null, null));
         }
     }

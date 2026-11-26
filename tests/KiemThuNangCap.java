@@ -163,10 +163,12 @@ public class KiemThuNangCap {
             check("phieu thoat ky tu HTML", ReportExporter.html(new Vehicle(0, "<b>", null, null, null, null), det,
                     java.time.LocalDateTime.now()).contains("&lt;b&gt;"));
 
-            DtcInfo info = dd.info("P0171");
-            check("tra cuu P0171 co it nhat 3 luat, xep diem giam dan", info != null && info.rules().size() >= 3
+            DtcInfo info = dd.info("P0217");
+            check("tra cuu P0217 co it nhat 3 luat, xep diem giam dan", info != null && info.rules().size() >= 3
                     && info.rules().get(0).score() >= info.rules().get(info.rules().size() - 1).score());
-            check("P0171 da gap trong it nhat 1 phien", info.sessions() >= 1);
+            DtcInfo chiTraCuu = dd.info("P0171");
+            check("P0171 chi co trong danh muc tra cuu (khong co luat), da gap trong it nhat 1 phien",
+                    chiTraCuu != null && chiTraCuu.rules().isEmpty() && chiTraCuu.sessions() >= 1);
             check("ma khong ton tai -> null", dd.info("P9999") == null);
 
             int before = md.intervals().size();

@@ -23,7 +23,7 @@ Cần **3 cửa sổ terminal** trong máy ảo, đều ở thư mục `~/Ung_du
 g++ -std=c++17 -Wall -o ecu_engine ecu_engine.cpp
 ./ecu_engine vcan0
 ```
-Phải thấy dòng `ECU giả lập chạy trên vcan0, 2 DTC...`. Nếu g++ báo lỗi, chép nguyên thông báo gửi lại.
+Phải thấy dòng `ECU giả lập chạy trên vcan0, xe khỏe...`. Nếu g++ báo lỗi, chép nguyên thông báo gửi lại.
 
 **Terminal 2** — theo dõi mọi khung trên bus:
 ```bash
@@ -38,17 +38,16 @@ candump vcan0
 | `cansend vcan0 7DF#020105` | Mode 01, PID 0x05 (nhiệt độ nước) | `7E8 [8] 03 41 05 xx ...` (xx ≈ 0x7D = 125, tức 85 °C) |
 | `cansend vcan0 7DF#0201FF` | PID không hỗ trợ | Không có phản hồi (ECU in "không hỗ trợ") |
 | `cansend vcan0 7DF#0104` | Mode 04, xóa DTC | `7E8 [8] 01 44 ...` |
-| `cansend vcan0 7DF#0103` | Mode 03, đọc DTC | Với 2 DTC mặc định: `7E8 [8] 06 43 02 03 00 01 71 00` (một khung đơn) |
+| `cansend vcan0 7DF#0103` | Mode 03, đọc DTC | Lúc mới chạy chưa có DTC: `7E8 [8] 02 43 00 ...`; sau `6F0#020102` và `6F0#02023C`, đợi 5 s: `7E8 [8] 04 43 01 05 00 ...` (P0500) |
 
-Kiểm tra giải mã DTC: `03 00` = P0300, `01 71` = P0171.
+Kiểm tra giải mã DTC: `05 00` = P0500, `02 17` = P0217, `05 62` = P0562.
 
-Mỗi lần đọc chỉ trả tối đa 2 DTC (quyết định 06/10/2026, không dùng ISO-TP). Chạy ECU với quá 2 DTC sẽ bị từ chối.
+Mỗi lần đọc chỉ trả tối đa 2 DTC (quyết định 06/10/2026, không dùng ISO-TP).
 
-Tiêm lỗi (kịch bản 0 đến 8, xem `docs/giao-thuc/KICH-BAN.md`): `cansend vcan0 6F0#0201xx` (xx = số kịch bản dạng hex, ví dụ `6F0#020103` là kịch bản 3); ECU trả xác nhận ở `6F8`. Qua Gateway thì gõ `INJECT 3` ở cổng 5000.
+Tiêm lỗi (kịch bản 0 đến 3, xem `docs/giao-thuc/KICH-BAN.md`): `cansend vcan0 6F0#0201xx` (xx = số kịch bản dạng hex, ví dụ `6F0#020103` là kịch bản 3); ECU trả xác nhận ở `6F8`. Qua Gateway thì gõ `INJECT 3` ở cổng 5000.
 
-Bàn đạp ga: `cansend vcan0 6F0#02023C` giữ ga 60 % (0x3C), `6F0#0202FF` trả về tự động; qua Gateway là `THROTTLE 60` / `THROTTLE AUTO`. Kịch bản 5, 7, 8 không có DTC ngay: bộ giám sát ghi P0217, P0500, P0562 khi điều kiện vận hành đủ lâu. Ví dụ `INJECT 7`, `THROTTLE 8`, đợi 5 s, `REQ 03` vẫn trả `RSP 03`; `THROTTLE 60`, đợi 5 s, `REQ 03` trả `RSP 03 P0500`.
+Bàn đạp ga: `cansend vcan0 6F0#02023C` giữ ga 60 % (0x3C), `6F0#0202FF` trả về tự động; qua Gateway là `THROTTLE 60` / `THROTTLE AUTO`. ECU không ghi sẵn DTC: bộ giám sát ghi P0217, P0500, P0562 khi điều kiện vận hành đủ lâu. Ví dụ `INJECT 2`, `THROTTLE 8`, đợi 5 s, `REQ 03` vẫn trả `RSP 03`; `THROTTLE 60`, đợi 5 s, `REQ 03` trả `RSP 03 P0500`.
 
-Chạy ECU với DTC khác: `./ecu_engine vcan0 P0217 P0118`.
 
 Bước 1 đã kiểm thử đạt (05/10/2026) với bản có ISO-TP; bản không ISO-TP kiểm thử lại ngày 06/10/2026 (xem CLAUDE.md). Bản ISO-TP cũ lưu ở `archive-isotp/` (không biên dịch).
 
@@ -72,7 +71,7 @@ Trong máy ảo cần 3 cửa sổ, đều `cd ~/Ung_dung_chan_doan_loi_tren_o_t
 | Gõ ở T3 | Kỳ vọng |
 |---|---|
 | `PING` | `PONG` |
-| `REQ 03` | `RSP 03 P0300 P0171` |
+| `REQ 03` (sau `INJECT 2`, `THROTTLE 60`, đợi 5 s) | `RSP 03 P0500` |
 | `REQ 04` | `RSP 04 OK` |
 | `REQ 03` (lần nữa) | `RSP 03` (không còn DTC) |
 | `abc` | `ERR BAD_COMMAND` |

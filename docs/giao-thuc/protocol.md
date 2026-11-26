@@ -32,7 +32,7 @@ Bit 15-14: hệ (P=0, C=1, B=2, U=3). Bit 13-12: chữ số thứ hai (0-3). Ba 
 | Gateway đặt bàn đạp ga t % (0-100), `FF` = trở về tự động | `0x6F0` | `[02 02 t]` |
 | ECU xác nhận | `0x6F8` | `[03 loại giá_trị trạng_thái]`, loại `01` = kịch bản, `02` = bướm ga (0 = đã áp dụng, 1 = không hợp lệ) |
 
-Kịch bản 0 là xe khỏe, 1 đến 8 là các kịch bản lỗi (docs/giao-thuc/KICH-BAN.md). Mỗi kịch bản đặt lại danh sách DTC (tối đa 2) và hỏng hóc của dữ liệu sống. Kịch bản 5, 7, 8 không ghi sẵn DTC: bộ giám sát trong ECU ghi P0217, P0500, P0562 khi điều kiện vận hành kéo dài đủ lâu (xem KICH-BAN.md). Bướm ga đặt tay được giữ khi đổi kịch bản.
+Kịch bản 0 là xe khỏe, 1 đến 3 là các kịch bản lỗi (docs/giao-thuc/KICH-BAN.md). Mỗi kịch bản xóa DTC đang lưu và đặt hỏng hóc mới cho mô hình; ECU không ghi sẵn DTC: bộ giám sát ghi P0217, P0500, P0562 khi điều kiện vận hành kéo dài đủ lâu (xem KICH-BAN.md). Bướm ga đặt tay được giữ khi đổi kịch bản.
 
 ### Giới hạn số DTC (không dùng ISO-TP)
 Phản hồi Mode 03 dài `2 + 2N` byte (N là số DTC). Một khung CAN chứa tối đa 7 byte dữ liệu (byte đầu là độ dài), nên **mỗi lần đọc chỉ trả tối đa 2 DTC** (6 byte), luôn nằm gọn trong một khung đơn. ECU từ chối khởi động nếu được cấu hình quá 2 DTC. Quyết định 06/10/2026: không cài ISO-TP (First/Consecutive Frame, Flow Control); bản có ISO-TP đã kiểm thử đạt được lưu ở `vm/archive-isotp/`.
@@ -48,12 +48,12 @@ Văn bản, mỗi dòng một thông điệp, kết thúc bằng `\n`. Gateway l
 |---|---|---|
 | Gateway → Java | `LIVE <pid_hex> <byte_thô_hex> <timestamp_us>` | Gateway hỏi lần lượt 8 PID (cách nhau 50 ms) và đẩy giá trị mới. Ví dụ `LIVE 0C 1A44 1728130000123456`. `timestamp_us` là giờ của máy ảo (micro giây từ 1970) |
 | Java → Gateway | `REQ 03` | Đọc DTC |
-| Gateway → Java | `RSP 03 P0300 P0171 ...` | Danh sách DTC (tối đa 2) giải mã thành chữ. Không có DTC thì chỉ `RSP 03` |
+| Gateway → Java | `RSP 03 P0217 P0562` | Danh sách DTC (tối đa 2) giải mã thành chữ. Không có DTC thì chỉ `RSP 03` |
 | Java → Gateway | `REQ 04` | Xóa DTC |
 | Gateway → Java | `RSP 04 OK` | ECU xác nhận |
 | Java → Gateway | `PING` | Kiểm tra sống |
 | Gateway → Java | `PONG` | Trả lời PING |
-| Java → Gateway | `INJECT <k>` | Chọn kịch bản lỗi k (0 đến 8) trong ECU mô phỏng |
+| Java → Gateway | `INJECT <k>` | Chọn kịch bản lỗi k (0 đến 3) trong ECU mô phỏng |
 | Gateway → Java | `RSP INJECT OK <k>` / `ERR BAD_SCENARIO` / `ERR TIMEOUT INJECT` | ECU đã áp dụng / không có kịch bản đó / ECU không xác nhận trong 1 giây |
 | Java → Gateway | `THROTTLE <t>` / `THROTTLE AUTO` | Giữ bàn đạp ga t % (0 đến 100) / trả bướm ga về tự dao động theo kịch bản |
 | Gateway → Java | `RSP THROTTLE OK <t>` / `RSP THROTTLE OK AUTO` / `ERR TIMEOUT THROTTLE` | ECU đã áp dụng / ECU không xác nhận trong 1 giây (giá trị ngoài 0-100 bị `ERR BAD_COMMAND`) |

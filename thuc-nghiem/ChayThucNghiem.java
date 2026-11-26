@@ -29,7 +29,7 @@ import service.ScenarioCatalog;
  *    INJECT k -> chờ đến khi ECU có mã lỗi (tối đa 30 s; kịch bản ghi DTC bằng bộ giám sát cần thời gian)
  *    -> đọc DTC (đo khứ hồi REQ 03 -> RSP 03) -> chụp 8 PID -> chạy bộ suy luận -> ghi một dòng CSV.
  *
- * 2. Theo điều kiện vận hành (đối số thứ ba "dieu-kien"): 3 lỗi có bộ giám sát (kịch bản 5, 7, 8)
+ * 2. Theo điều kiện vận hành (đối số thứ ba "dieu-kien"): 3 lỗi (kịch bản 1, 2, 3)
  *    x 3 mức bàn đạp ga (8 % cầm chừng, 30 %, 60 %) x N lần. Mỗi lần: giữ ga, chờ 3 s cho xe ổn định, INJECT,
  *    chờ tối đa 30 s xem ECU có ghi mã lỗi không, rồi phân tích ngay lúc đó.
  *
@@ -40,7 +40,7 @@ public class ChayThucNghiem {
     static final long SETTLE_MS = 2500;  // chờ tối thiểu để ECU/Gateway cập nhật PID sau khi đổi kịch bản
     static final long MAX_WAIT_MS = 30000;  // chờ bộ giám sát ghi mã lỗi tối đa
     static final long POLL_MS = 500;
-    static final int[] LOI_GIAM_SAT = { 5, 7, 8 };  // quạt làm mát, cảm biến tốc độ, máy phát
+    static final int[] LOI_GIAM_SAT = { 1, 2, 3 };  // quạt làm mát, cảm biến tốc độ, máy phát
     static final int[] MUC_GA = { 8, 30, 60 };
 
     /** Đọc DTC mỗi 0,5 s đến khi có mã hoặc hết thời gian; trả thời gian từ lúc INJECT đến khi có mã (ms), -1 nếu không có. */
